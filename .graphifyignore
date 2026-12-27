@@ -1,0 +1,12 @@
+# Excluir dependencias, build y skills externas de terceros del grafo de Autodidacta
+node_modules/
+dist/
+.git/
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+*.swp
+graphify-out/
+.agents/skills/unslop/
+.agents/skills/unslop-anything/

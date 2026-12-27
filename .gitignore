@@ -1,0 +1,16 @@
+# Dependencias y build
+node_modules/
+dist/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistema operativo y editores
+.DS_Store
+*.swp
+
+# Graphify local (regenerable con `/graphify .` o `graphify update .`)
+graphify-out/

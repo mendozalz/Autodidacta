@@ -1,0 +1,22 @@
+schema_version: "1.0"
+id: "RES-003"
+title: "Así DEBERÍAN Enseñarte MATEMÁTICAS (y Nadie lo Hace)"
+type: video
+url: "https://www.youtube.com/watch?v=1WTzR3hHZxA"
+author: "Einstickman"
+status: integrated
+added_at: "2026-12-26"
+triaged_at: "2026-12-26"
+completed_at: null
+archived_reason: null
+pillars: [P0, P1, P2]
+curriculum_stage: E0
+mapped_modules: ["P0-E0-M01", "P2-E1-M01", "P2-E2-M01"]
+evidence_ids: []
+time_estimate_min: 25
+cost: "free"
+license_or_notes: "Base metodológica de los 5 momentos obligatorios (contexto histórico, intuición visual, progresión, contraejemplos y evaluación cualitativa)."
+by_hand_adaptation:
+  core_concept: "Aprender matemática comprendiendo motivación, intuición y límites lógicos en lugar de memorizar ejercicios tipo"
+  manual_task: "Para cada módulo P2, responder antes de codificar: qué problema histórico resuelve, un dibujo intuitivo y qué hipótesis rompe el contraejemplo"
+  verification_step: "Defender el razonamiento y el contraejemplo en Modo Revisor Adversarial al cerrar synthesis.md"

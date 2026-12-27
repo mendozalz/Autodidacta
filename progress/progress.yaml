@@ -1,0 +1,61 @@
+schema_version: "1.0"
+student_profile:
+  pace_mode: "standard"                    # minimum | standard | deep
+  primary_language: "typescript"
+  runtime_base: "javascript"
+  data_science_language: "python"
+  bridge_ecosystems: ["react-native", "c-minimal"]
+  by_hand_format: "combined"               # paper | spreadsheet | combined
+  ai_tutor_channel: "antigravity_subscription" # antigravity_subscription | gemini_web_gem | api_or_local
+
+active_wip_limit: 2
+
+modules:
+  P0-E0-M01:
+    status: available                      # locked | available | in_progress | paused | verified | mastered
+    waived_via_e0: false
+    waived_assessment_ref: null
+    started_at: null
+    completed_at: null
+    stages_completed:
+      by_hand: false
+      from_scratch: false
+      under_the_hood: false
+      synthesis: false
+    confidence_before: null
+    confidence_after: null
+    feynman_defense_evidence_id: null
+    review_schedule:
+      interval_days: null
+      next_review_at: null
+      review_count: 0
+    notes: "Primer paso: arrancar aquí para calibrar ritmo y abrir los 3 diagnósticos E0."
+
+  P1-E0-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P2-E0-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P4-E0-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+
+  P1-E1-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P1-E1-M02: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P2-E1-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P2-E1-M02: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P3-E1-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P4-E1-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P5-E1-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+
+  P2-E2-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "Módulo piloto listo (content_ready: true); desbloquea al cerrar P2-E1-M01 (y como piloto en Fase 1 requiere TS básico verificado en P4-E0-M01)." }
+  P2-E2-M02: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P2-E2-M03: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P3-E2-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P4-E2-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P4-E2-M02: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P4-E2-M03: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P5-E2-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P5-E2-M02: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+
+  P2-E3-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P2-E3-M02: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P4-E3-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P4-E3-M02: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P3-E3-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P5-E3-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }

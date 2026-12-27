@@ -1,0 +1,22 @@
+schema_version: "1.0"
+id: "RES-001"
+title: "AI by Hand — Matrix Multiplication & Linear Layer"
+type: interactive
+url: "https://byhand.ai"
+author: "Prof. Tom Yeh"
+status: integrated
+added_at: "2026-12-26"
+triaged_at: "2026-12-26"
+completed_at: null
+archived_reason: null
+pillars: [P2, P4]
+curriculum_stage: E2
+mapped_modules: ["P2-E2-M01"]
+evidence_ids: []
+time_estimate_min: 45
+cost: "freemium"
+license_or_notes: "Solo se adopta el enfoque conceptual abierto (rejillas pequeñas, flujo reactivo) con ejercicios propios; no se copia material pago."
+by_hand_adaptation:
+  core_concept: "Flujo celda por celda de Y = Wx + b con dimensiones 2x2 y 3x3"
+  manual_task: "Construir tabla propia con entradas enteras pequeñas y calcular salida + cambio ante una perturbación"
+  verification_step: "Contrastarlo contra linearLayer() en TypeScript estricto y linear_layer() en Python DS puro con tolerancia 1e-6"

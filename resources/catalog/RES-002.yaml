@@ -1,0 +1,22 @@
+schema_version: "1.0"
+id: "RES-002"
+title: "Israel forma hackers desde los 15 años, y se le están yendo"
+type: video
+url: "https://www.youtube.com/watch?v=SWZrWi2OiWE&t=231s"
+author: "IndustriaHacker"
+status: integrated
+added_at: "2026-12-26"
+triaged_at: "2026-12-26"
+completed_at: null
+archived_reason: null
+pillars: [P0, P2, P3, P5]
+curriculum_stage: E1
+mapped_modules: ["P2-E1-M02", "P5-E2-M02"]
+evidence_ids: []
+time_estimate_min: 20
+cost: "free"
+license_or_notes: "Inspiración estrictamente ética/defensiva: rigor en matemática discreta, criptografía didáctica y análisis de parsers/formatos propios."
+by_hand_adaptation:
+  core_concept: "Pensamiento analítico temprano: matemática discreta/criptografía y disección de formatos binarios desde primeros principios"
+  manual_task: "Resolver a mano un cifrado XOR y un RSA didáctico con primos minúsculos (P2-E1-M02), y documentar byte a byte la cabecera de un archivo propio (P5-E2-M02)"
+  verification_step: "Validar el cifrado/descifrado y el parser defensivo en TypeScript estricto con casos borde malformados"

@@ -1,0 +1,17 @@
+{
+  "name": "autodidacta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema autodidacta By Hand / Sin Cajas Negras (TS estricto + Python DS)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:ts": "node --test \"practice/typescript/**/*.test.ts\"",
+    "test:py": "python3 -c \"import glob, subprocess, sys; files = sorted(glob.glob('practice/python_ds/**/test_*.py', recursive=True)); codes = [subprocess.call([sys.executable, '-m', 'unittest', '-v', f]) for f in files]; sys.exit(0 if files and all(c == 0 for c in codes) else 1)\"",
+    "validate": "python3 scripts/validate_system.py"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}

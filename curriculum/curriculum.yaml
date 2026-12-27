@@ -1,0 +1,347 @@
+schema_version: "1.0"
+project: "Autodidacta"
+updated_at: "2026-12-26"
+
+pillars:
+  - id: P0
+    name: "Capacidad de Aprendizaje"
+  - id: P1
+    name: "Lógica y Pensamiento Formal"
+  - id: P2
+    name: "Matemática By Hand"
+  - id: P3
+    name: "Razonamiento y Resolución de Problemas"
+  - id: P4
+    name: "Programación a Mano y Fundamentos"
+  - id: P5
+    name: "Ingeniería Inversa Ética"
+
+curriculum_stages:
+  - id: E0
+    name: "Diagnóstico Sin Ego y Arranque de Hábito"
+  - id: E1
+    name: "Cimientos Sólidos y Desbloqueo Matemático-Lógico"
+  - id: E2
+    name: "Construcción desde Cero e Inspección Interna"
+  - id: E3
+    name: "Síntesis Profesional: AI By Hand, Sistemas y RE de Binarios"
+
+modules:
+  # --- E0 (4 módulos) ---
+  - id: "P0-E0-M01"
+    title: "Sistema de estudio, bitácora y chequeo rápido P3/P5"
+    pillar: P0
+    curriculum_stage: E0
+    prerequisites: []
+    estimated_hours: 2
+    content_ready: true
+    tags: ["meta-aprendizaje", "habito", "diagnostico"]
+    paths:
+      module_dir: "curriculum/modules/P0-E0-M01_sistema_estudio"
+    stages:
+      by_hand: "Mapa semanal de disponibilidad, metas concretas y chequeo rápido P3/P5 en papel"
+      from_scratch: "Configurar progress.yaml y evidencia inicial sin automatizaciones innecesarias"
+      under_the_hood: "Comparar tu predicción de tiempo/fricción de estudio contra lo observado en la semana"
+      synthesis: "Primer resumen Feynman corto y autopsia inicial de un obstáculo habitual"
+    exit_criteria:
+      - "Disponibilidad semanal y pace_mode confirmados en progress.yaml"
+      - "Chequeo rápido P3/P5 completado y primera entrada EV-001 registrada"
+    resources: ["RES-003"]
+
+  - id: "P1-E0-M01"
+    title: "Diagnóstico lógico"
+    pillar: P1
+    curriculum_stage: E0
+    prerequisites: ["P0-E0-M01"]
+    estimated_hours: 1
+    content_ready: true
+    tags: ["diagnostico", "logica"]
+    paths:
+      assessment_file: "progress/assessments/E0_diagnostico_P1_logica.md"
+    stages:
+      by_hand: "Resolver los 5 retos lógicos en papel sin ayuda"
+      from_scratch: "Modelar la FSM mínima en TypeScript estricto sin autocompletado"
+      under_the_hood: "Identificar qué regla o invariante causó cada error o duda"
+      synthesis: "Registrar lagunas reales en progress.yaml (waived_via_e0 solo si domina todo)"
+    exit_criteria:
+      - "5 retos respondidos honestamente y evaluados en Modo Revisor Adversarial"
+    resources: []
+
+  - id: "P2-E0-M01"
+    title: "Diagnóstico matemático"
+    pillar: P2
+    curriculum_stage: E0
+    prerequisites: ["P0-E0-M01"]
+    estimated_hours: 1.5
+    content_ready: true
+    tags: ["diagnostico", "matematica"]
+    paths:
+      assessment_file: "progress/assessments/E0_diagnostico_P2_matematica.md"
+    stages:
+      by_hand: "Resolver los 6 retos matemáticos en papel sin calculadora ni IA"
+      from_scratch: "Verificar únicamente al final los resultados numéricos"
+      under_the_hood: "Clasificar cada fallo en intuition, notation o cálculo"
+      synthesis: "Definir qué refuerzos de E1 activar antes de abrir E2"
+    exit_criteria:
+      - "6 retos respondidos honestamente y evaluados en Modo Revisor Adversarial"
+    resources: []
+
+  - id: "P4-E0-M01"
+    title: "Diagnóstico en zona limpia (TS/JS)"
+    pillar: P4
+    curriculum_stage: E0
+    prerequisites: ["P0-E0-M01"]
+    estimated_hours: 1.5
+    content_ready: true
+    tags: ["diagnostico", "typescript", "zona-limpia"]
+    paths:
+      assessment_file: "progress/assessments/E0_diagnostico_P4_zona_limpia.md"
+    stages:
+      by_hand: "Trazar manualmente entrada→estado→salida de las 3 micro-katas"
+      from_scratch: "Resolver las 3 micro-katas en TS estricto/JS sin autocompletado"
+      under_the_hood: "Responder las preguntas breves de memoria, IEEE 754, closures y event loop"
+      synthesis: "Confirmar si tienes base TS suficiente para el piloto P2-E2-M01 o conviene empezar en E1"
+    exit_criteria:
+      - "3 micro-katas intentadas sin IA generadora y revisadas en Modo 3"
+    resources: []
+
+  # --- E1 (7 módulos) ---
+  - id: "P1-E1-M01"
+    title: "Proposiciones, cuantificadores y pruebas (con type narrowing TS)"
+    pillar: P1
+    curriculum_stage: E1
+    prerequisites: ["P1-E0-M01"]
+    estimated_hours: 5
+    content_ready: false
+    tags: ["logica", "pruebas", "typescript"]
+    resources: []
+
+  - id: "P1-E1-M02"
+    title: "Inducción, invariantes y FSM (uniones discriminadas/never)"
+    pillar: P1
+    curriculum_stage: E1
+    prerequisites: ["P1-E1-M01"]
+    estimated_hours: 6
+    content_ready: false
+    tags: ["induccion", "invariantes", "fsm", "typescript"]
+    resources: []
+
+  - id: "P2-E1-M01"
+    title: "Álgebra, potencias, e^x, logs, trig. básica y Sigma"
+    pillar: P2
+    curriculum_stage: E1
+    prerequisites: ["P2-E0-M01"]
+    estimated_hours: 6
+    content_ready: false
+    tags: ["algebra", "logaritmos", "trigonometria", "sumatoria"]
+    resources: ["RES-003"]
+
+  - id: "P2-E1-M02"
+    title: "Matemática discreta, modular y criptografía didáctica by hand"
+    pillar: P2
+    curriculum_stage: E1
+    prerequisites: ["P2-E1-M01", "P1-E1-M01"]
+    estimated_hours: 6
+    content_ready: false
+    tags: ["discreta", "modular", "criptografia-didactica"]
+    resources: ["RES-002"]
+
+  - id: "P3-E1-M01"
+    title: "Pólya y depuración científica"
+    pillar: P3
+    curriculum_stage: E1
+    prerequisites: ["P4-E0-M01"]
+    estimated_hours: 4
+    content_ready: false
+    tags: ["polya", "depuracion", "razonamiento"]
+    resources: []
+
+  - id: "P4-E1-M01"
+    title: "Katas sin IA en TS estricto (base JS), memoria, IEEE 754, closures y Float64Array"
+    pillar: P4
+    curriculum_stage: E1
+    prerequisites: ["P4-E0-M01"]
+    estimated_hours: 8
+    content_ready: false
+    tags: ["typescript", "javascript", "memoria", "ieee-754"]
+    resources: []
+
+  - id: "P5-E1-M01"
+    title: "RE L1: HTTP, DevTools y JS bundles"
+    pillar: P5
+    curriculum_stage: E1
+    prerequisites: ["P4-E1-M01"]
+    estimated_hours: 5
+    content_ready: false
+    tags: ["re-l1", "http", "devtools", "js-bundles"]
+    resources: []
+
+  # --- E2 (9 módulos) ---
+  - id: "P2-E2-M01"
+    title: "Vectores, producto punto, matrices 2x2/3x3 y Wx + b (By Hand + TS/Python DS)"
+    pillar: P2
+    curriculum_stage: E2
+    prerequisites: ["P2-E1-M01"]
+    estimated_hours: 6
+    content_ready: true
+    tags: ["algebra-lineal", "ai-by-hand", "data-science", "typescript"]
+    pedagogical_framing:
+      historical_motivation: "Resolver sistemas lineales y describir transformaciones geométricas sin recalcular cada coordenada por separado"
+      visual_intuition: "Cada fila de W define una dirección; multiplicar Wx evalúa cuánto se alinea x con cada dirección y + b desplaza el origen"
+      counterexample_prompt: "¿Qué ocurre con la matriz resultante si W es 2x3 y x tiene dimensión 2? ¿Y por qué AB no siempre es igual a BA?"
+    paths:
+      module_dir: "curriculum/modules/P2-E2-M01_vectores_matrices"
+      practice_ts: "practice/typescript/P2-E2-M01"
+      practice_python_ds: "practice/python_ds/P2-E2-M01"
+    stages:
+      by_hand: "Multiplicar vectores y matrices 2x2 y 3x3 y calcular Wx + b en papel/tabla paso a paso"
+      from_scratch: "Implementar dot, matvec, matmul y linearLayer en TypeScript estricto (tsc --noEmit con strict: true, sin any) y node --test; verificar paridad con unittest/pytest en Python puro (sin numpy)"
+      under_the_hood: "Comparar arrays anidados vs memoria contigua (Float64Array en JS/TS y layout row-major / dis en Python)"
+      synthesis: "Explicar Wx + b como producto punto por fila (proyección escalar de x sobre la fila w_i, escalada por ||w_i||) + sesgo b, responder un contraejemplo y pasar revisión adversarial"
+    exit_criteria:
+      - "3 ejercicios matriciales 2x2/3x3 y Wx + b resueltos sin errores a mano"
+      - "Suite TS estricto de dot, matvec, matmul y linearLayer en verde con ai_assistance: none (+ comprobación numérica en Python DS)"
+      - "Explicación Feynman + contraejemplo registrados y vinculados en evidence_log.yaml"
+    resources: ["RES-001", "RES-003"]
+
+  - id: "P2-E2-M02"
+    title: "Derivadas parciales, regla de la cadena y gradiente"
+    pillar: P2
+    curriculum_stage: E2
+    prerequisites: ["P2-E1-M01"]
+    estimated_hours: 7
+    content_ready: false
+    tags: ["calculo", "gradiente", "ai-by-hand"]
+    resources: []
+
+  - id: "P2-E2-M03"
+    title: "Probabilidad, Bayes y estadística desde tablas"
+    pillar: P2
+    curriculum_stage: E2
+    prerequisites: ["P2-E1-M01", "P2-E1-M02"]
+    estimated_hours: 6
+    content_ready: false
+    tags: ["probabilidad", "bayes", "estadistica", "data-science"]
+    resources: []
+
+  - id: "P3-E2-M01"
+    title: "Paradigmas algorítmicos y estimación Fermi"
+    pillar: P3
+    curriculum_stage: E2
+    prerequisites: ["P4-E2-M01", "P3-E1-M01"]
+    estimated_hours: 7
+    content_ready: false
+    tags: ["algoritmos", "dp", "greedy", "fermi"]
+    resources: []
+
+  - id: "P4-E2-M01"
+    title: "Estructuras de datos y grafos desde cero en TS estricto (event loop JS)"
+    pillar: P4
+    curriculum_stage: E2
+    prerequisites: ["P1-E1-M02", "P4-E1-M01"]
+    estimated_hours: 12
+    content_ready: false
+    tags: ["estructuras", "grafos", "typescript", "event-loop"]
+    resources: []
+
+  - id: "P4-E2-M02"
+    title: "Evaluador de expresiones / mini-VM en TS estricto"
+    pillar: P4
+    curriculum_stage: E2
+    prerequisites: ["P1-E1-M02", "P4-E1-M01"]
+    estimated_hours: 8
+    content_ready: false
+    tags: ["compiladores", "vm", "typescript"]
+    resources: []
+
+  - id: "P4-E2-M03"
+    title: "C mínimo, punteros, stack frame y gcc -S/-O0"
+    pillar: P4
+    curriculum_stage: E2
+    prerequisites: ["P4-E1-M01"]
+    estimated_hours: 6
+    content_ready: false
+    tags: ["c", "punteros", "stack-frame", "compilacion"]
+    resources: []
+
+  - id: "P5-E2-M01"
+    title: "RE L2: dis de Python, runtime JS/Hermes/JSI"
+    pillar: P5
+    curriculum_stage: E2
+    prerequisites: ["P4-E2-M02", "P5-E1-M01"]
+    estimated_hours: 6
+    content_ready: false
+    tags: ["re-l2", "python-dis", "hermes", "jsi"]
+    resources: []
+
+  - id: "P5-E2-M02"
+    title: "RE L3: formatos binarios, parser hex y análisis defensivo"
+    pillar: P5
+    curriculum_stage: E2
+    prerequisites: ["P4-E1-M01"]
+    estimated_hours: 6
+    content_ready: false
+    tags: ["re-l3", "binarios", "hex", "parsers", "defensivo"]
+    resources: ["RES-002"]
+
+  # --- E3 (6 módulos) ---
+  - id: "P2-E3-M01"
+    title: "Regresión lineal/logística (puente DS), MLP, activaciones y backpropagation a mano"
+    pillar: P2
+    curriculum_stage: E3
+    prerequisites: ["P2-E2-M01", "P2-E2-M02", "P2-E2-M03"]
+    estimated_hours: 10
+    content_ready: false
+    tags: ["ai-by-hand", "mlp", "backpropagation", "data-science"]
+    resources: []
+
+  - id: "P2-E3-M02"
+    title: "Embeddings, similitud coseno y self-attention 2x2/3x3"
+    pillar: P2
+    curriculum_stage: E3
+    prerequisites: ["P2-E2-M01", "P2-E2-M03", "P2-E3-M01"]
+    estimated_hours: 8
+    content_ready: false
+    tags: ["ai-by-hand", "embeddings", "attention"]
+    resources: []
+
+  - id: "P4-E3-M01"
+    title: "Motor autodiff escalar desde cero (Python puro) + puente a Data Science"
+    pillar: P4
+    curriculum_stage: E3
+    prerequisites: ["P2-E3-M01", "P4-E2-M01", "P4-E2-M02"]
+    estimated_hours: 10
+    content_ready: false
+    tags: ["autodiff", "python", "data-science"]
+    resources: []
+
+  - id: "P4-E3-M02"
+    title: "Proyecto integrador Build Your Own X"
+    pillar: P4
+    curriculum_stage: E3
+    prerequisites: ["P4-E2-M01"]
+    optional_prerequisites: ["P5-E2-M02"]
+    estimated_hours: 14
+    content_ready: false
+    tags: ["build-your-own-x", "integrador"]
+    resources: []
+
+  - id: "P3-E3-M01"
+    title: "Pensamiento sistémico y análisis de rendimiento"
+    pillar: P3
+    curriculum_stage: E3
+    prerequisites: ["P3-E2-M01", "P5-E2-M01"]
+    estimated_hours: 6
+    content_ready: false
+    tags: ["sistemas", "rendimiento", "trade-offs"]
+    resources: []
+
+  - id: "P5-E3-M01"
+    title: "RE L4: C propio, ELF, x86-64 básico, gdb/Ghidra y crackme autorizado aislado"
+    pillar: P5
+    curriculum_stage: E3
+    prerequisites: ["P4-E2-M03", "P5-E2-M02", "P5-E2-M01"]
+    estimated_hours: 12
+    content_ready: false
+    tags: ["re-l4", "elf", "x86-64", "gdb", "ghidra"]
+    resources: []

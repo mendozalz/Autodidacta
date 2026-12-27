@@ -1,0 +1,18 @@
+schema_version: "1.0"
+entries: []
+
+# Ejemplo de entrada de defensa Feynman (descomentar y adaptar al registrar EV-002 tras EV-001 de from_scratch):
+# - id: "EV-002"
+#   date: "2026-12-27"
+#   module_id: "P0-E0-M01"
+#   stage: synthesis                 # by_hand | from_scratch | under_the_hood | synthesis
+#   status: verified                 # draft | verified | superseded
+#   ai_assistance: "adversarial_review" # none | socratic_hints | adversarial_review | guided_solution
+#   artifact_path: "curriculum/modules/P0-E0-M01_sistema_estudio/synthesis.md"
+#   secondary_artifacts: []
+#   objective_proof: "Resumen Feynman defendido ante Modo 3 y autopsia inicial de un obstáculo habitual."
+#   error_category: null             # intuition | notation | logic_or_types | implementation_bug | edge_case | null
+#   friction_or_bug_found: "Tendencia a abrir demasiados temas a la vez."
+#   takeaway: "Máximo 2 módulos principales en in_progress."
+#   confidence_before: 2             # Escala 1-5 de esta evidencia
+#   confidence_after: 4
