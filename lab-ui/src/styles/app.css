@@ -1118,6 +1118,103 @@ a:focus-visible {
   color: var(--text-primary);
 }
 
+.tour-title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.tour-title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.tour-resync {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.tour-resync-text {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  height: 28px;
+  padding: 0 var(--space-3);
+  font-size: 12px;
+}
+
+/* Academic references disclosure */
+.refs-disclosure {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-card);
+  padding: var(--space-4) var(--space-5);
+}
+
+.refs-summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.refs-summary:hover {
+  color: var(--text-primary);
+}
+
+.refs-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.refs-list {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.refs-item {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.refs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.refs-source {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.refs-scope {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
 .tour-body {
   margin: 0;
   font-size: 14px;
@@ -1212,7 +1309,7 @@ a:focus-visible {
   }
 
   .main.has-tour-open {
-    padding-bottom: 300px;
+    padding-bottom: 340px;
   }
 
   .card {

@@ -4,6 +4,8 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import {
   LOGIC_NOTATIONS,
+  LOGIC_REFERENCES,
+  MATRIX_REFERENCES,
   NOTATION_ORDER,
   evalAccessExpanded,
   evalAccessOriginal,
@@ -98,27 +100,79 @@ describe("LOGIC_NOTATIONS metadata", () => {
       assert.equal(n.quantSome.includes(".some("), false, `spoiler in ${id}.quantSome`);
       assert.equal(n.quantAll.includes("all("), false, `spoiler in ${id}.quantAll`);
       assert.equal(n.quantSome.includes("any("), false, `spoiler in ${id}.quantSome`);
+      assert.equal(
+        n.quantNegationNote.includes(".every("),
+        false,
+        `spoiler in ${id}.quantNegationNote`,
+      );
+      assert.equal(
+        n.quantNegationNote.includes(".some("),
+        false,
+        `spoiler in ${id}.quantNegationNote`,
+      );
+      assert.equal(
+        n.quantNegationNote.includes("all("),
+        false,
+        `spoiler in ${id}.quantNegationNote`,
+      );
+      assert.equal(
+        n.quantNegationNote.includes("any("),
+        false,
+        `spoiler in ${id}.quantNegationNote`,
+      );
     }
   });
 
-  it("matches practice/typescript/P1-E1-M01/logic.ts field names and avoids Python input shadowing", () => {
-    const practicePath = path.join(
+  it("matches practice/typescript/P1-E1-M01/logic.ts and practice/python_ds/P1-E1-M01/logic.py contracts", () => {
+    const practiceTsPath = path.join(
       REPO_ROOT,
       "practice/typescript/P1-E1-M01/logic.ts",
     );
-    const practiceSource = fs.readFileSync(practicePath, "utf8");
-    assert.ok(practiceSource.includes("activeSessions: number"));
+    const practiceTsSource = fs.readFileSync(practiceTsPath, "utf8");
+    assert.ok(practiceTsSource.includes("activeSessions: number"));
     assert.ok(LOGIC_NOTATIONS.typescript.codeStub.includes("activeSessions: number"));
     assert.ok(LOGIC_NOTATIONS.typescript.quantAll.includes("activeSessions"));
     assert.ok(LOGIC_NOTATIONS.typescript.quantSome.includes("activeSessions"));
     assert.ok(LOGIC_NOTATIONS.typescript.codeStub.includes("interface UserSession"));
     assert.ok(LOGIC_NOTATIONS.typescript.codeStub.includes("export declare function"));
 
-    assert.equal(LOGIC_NOTATIONS.python.codeStub.includes("(input:"), false);
+    const practicePyPath = path.join(
+      REPO_ROOT,
+      "practice/python_ds/P1-E1-M01/logic.py",
+    );
+    const practicePySource = fs.readFileSync(practicePyPath, "utf8");
+    assert.ok(practicePySource.includes("class AccessInput"));
+    assert.ok(practicePySource.includes("class UserSession"));
+    assert.ok(practicePySource.includes("active_sessions: int"));
+    assert.ok(practicePySource.includes("def describe_value("));
+    assert.ok(practicePySource.includes("raise NotImplementedError("));
+    assert.equal(practicePySource.includes("return "), false);
+
+    assert.equal(/\binput\s*:/.test(LOGIC_NOTATIONS.python.codeStub), false);
     assert.ok(LOGIC_NOTATIONS.python.codeStub.includes("Sequence[UserSession]"));
     assert.ok(LOGIC_NOTATIONS.python.codeStub.includes("describe_value"));
-    assert.ok(LOGIC_NOTATIONS.blood.codeStub.includes("trait LogicContracts"));
-    assert.ok(LOGIC_NOTATIONS.blood.codeStub.includes("struct UserSession"));
+    assert.ok(LOGIC_NOTATIONS.python.codeStub.includes("PEP 285"));
+
+    assert.ok(LOGIC_NOTATIONS.blood.codeStub.includes("service LogicContracts"));
+    assert.ok(LOGIC_NOTATIONS.blood.codeStub.includes("pub struct UserSession"));
+    assert.ok(LOGIC_NOTATIONS.blood.codeStub.includes("name: str"));
+    assert.ok(LOGIC_NOTATIONS.blood.codeStub.includes("active_sessions: u64"));
+  });
+
+  it("includes HTTPS primary/academic references with scope descriptions", () => {
+    for (const list of [LOGIC_REFERENCES, MATRIX_REFERENCES]) {
+      assert.ok(list.length >= 2);
+      const ids = new Set<string>();
+      for (const ref of list) {
+        assert.ok(ref.id.trim().length > 0);
+        assert.equal(ids.has(ref.id), false, `duplicate ref id: ${ref.id}`);
+        ids.add(ref.id);
+        assert.ok(ref.title.trim().length > 0);
+        assert.ok(ref.source.trim().length > 0);
+        assert.ok(ref.scope.trim().length > 0);
+        assert.ok(ref.url.startsWith("https://"), `non-https url: ${ref.url}`);
+      }
+    }
   });
 });
 
@@ -161,6 +215,7 @@ describe("Boolean evaluators", () => {
     for (const [a, b] of pairs) {
       assert.equal(evalImplies(a, b), evalContrapositive(a, b));
     }
+    assert.notEqual(evalConverse(true, false), evalImplies(true, false));
     assert.notEqual(evalConverse(false, true), evalImplies(false, true));
   });
 
@@ -220,8 +275,8 @@ describe("TOUR_STEPS integrity", () => {
       ids.add(step.id);
       targets.add(step.targetId);
       assert.equal(validViews.has(step.view), true);
-      if (step.view === "logic") {
-        assert.ok(step.logicTab && validTabs.has(step.logicTab));
+      if (step.view === "logic" && step.logicTab !== undefined) {
+        assert.ok(validTabs.has(step.logicTab));
       }
       assert.ok(
         componentSource.includes(`data-tour="${step.targetId}"`),

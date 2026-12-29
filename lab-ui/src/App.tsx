@@ -148,6 +148,8 @@ export function App() {
       <GuidedTour
         isOpen={tourOpen}
         stepIndex={tourStep}
+        currentView={view}
+        currentLogicTab={logicTab}
         onStepChange={setTourStep}
         onNavigate={handleTourNavigate}
         onClose={handleTourClose}

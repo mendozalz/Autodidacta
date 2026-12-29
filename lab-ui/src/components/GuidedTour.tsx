@@ -1,36 +1,24 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Check, X } from "lucide-react";
 import type { LogicTab } from "../data/logicNotations.ts";
-import { TOUR_STEPS, TOUR_STORAGE_KEY, type ViewId } from "../data/tourSteps.ts";
+import { TOUR_STEPS, type ViewId } from "../data/tourSteps.ts";
+import {
+  clampTourStep,
+  isTourOffTarget,
+  readTourCompleted,
+  writeTourCompleted,
+} from "../data/tourState.ts";
+
+export { readTourCompleted, writeTourCompleted };
 
 interface GuidedTourProps {
   isOpen: boolean;
   stepIndex: number;
+  currentView: ViewId;
+  currentLogicTab: LogicTab;
   onStepChange: (index: number) => void;
   onNavigate: (view: ViewId, logicTab?: LogicTab) => void;
   onClose: (completed: boolean) => void;
-}
-
-export function readTourCompleted(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    return window.localStorage.getItem(TOUR_STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-export function writeTourCompleted(completed: boolean): void {
-  if (typeof window === "undefined") return;
-  try {
-    if (completed) {
-      window.localStorage.setItem(TOUR_STORAGE_KEY, "1");
-    } else {
-      window.localStorage.removeItem(TOUR_STORAGE_KEY);
-    }
-  } catch {
-    // Ignore storage quota or privacy-mode restrictions.
-  }
 }
 
 function clearTourHighlights(): void {
@@ -38,18 +26,54 @@ function clearTourHighlights(): void {
   highlighted.forEach((node) => node.classList.remove("tour-target-active"));
 }
 
+function highlightTarget(targetId: string): void {
+  clearTourHighlights();
+  const target = document.querySelector(`[data-tour="${targetId}"]`);
+  if (target instanceof HTMLElement) {
+    target.classList.add("tour-target-active");
+    const prefersReduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({
+      behavior: prefersReduced ? "auto" : "smooth",
+      block: "nearest",
+    });
+  }
+}
+
 export function GuidedTour({
   isOpen,
   stepIndex,
+  currentView,
+  currentLogicTab,
   onStepChange,
   onNavigate,
   onClose,
 }: GuidedTourProps) {
   const total = TOUR_STEPS.length;
-  const clampedIndex = Math.min(Math.max(stepIndex, 0), Math.max(total - 1, 0));
+  const clampedIndex = clampTourStep(stepIndex, total);
   const step = TOUR_STEPS[clampedIndex];
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const wasOpenRef = useRef(false);
+  const lastNavigatedKeyRef = useRef<string | null>(null);
+
+  const offTarget = step
+    ? isTourOffTarget(step, currentView, currentLogicTab)
+    : false;
+
+  const scheduleHighlight = useCallback((targetId: string) => {
+    let frameId = 0;
+    let nestedFrameId = 0;
+    frameId = window.requestAnimationFrame(() => {
+      nestedFrameId = window.requestAnimationFrame(() => {
+        highlightTarget(targetId);
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.cancelAnimationFrame(nestedFrameId);
+    };
+  }, []);
 
   useEffect(() => {
     if (isOpen && !wasOpenRef.current) {
@@ -65,38 +89,38 @@ export function GuidedTour({
 
   useEffect(() => {
     if (!isOpen || !step) {
+      lastNavigatedKeyRef.current = null;
       clearTourHighlights();
       return;
     }
 
-    onNavigate(step.view, step.logicTab);
+    const navKey = `${isOpen}:${clampedIndex}`;
+    if (lastNavigatedKeyRef.current !== navKey) {
+      lastNavigatedKeyRef.current = navKey;
+      onNavigate(step.view, step.logicTab);
+      const cancel = scheduleHighlight(step.targetId);
+      return () => {
+        cancel();
+      };
+    }
 
-    let frameId = 0;
-    let nestedFrameId = 0;
+    if (offTarget) {
+      clearTourHighlights();
+      return;
+    }
 
-    frameId = window.requestAnimationFrame(() => {
-      nestedFrameId = window.requestAnimationFrame(() => {
-        clearTourHighlights();
-        const target = document.querySelector(`[data-tour="${step.targetId}"]`);
-        if (target instanceof HTMLElement) {
-          target.classList.add("tour-target-active");
-          const prefersReduced =
-            typeof window.matchMedia === "function" &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          target.scrollIntoView({
-            behavior: prefersReduced ? "auto" : "smooth",
-            block: "nearest",
-          });
-        }
-      });
-    });
-
+    const cancel = scheduleHighlight(step.targetId);
     return () => {
-      window.cancelAnimationFrame(frameId);
-      window.cancelAnimationFrame(nestedFrameId);
+      cancel();
       clearTourHighlights();
     };
-  }, [isOpen, step, onNavigate]);
+  }, [isOpen, clampedIndex, step, offTarget, onNavigate, scheduleHighlight]);
+
+  useEffect(() => {
+    return () => {
+      clearTourHighlights();
+    };
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -118,13 +142,16 @@ export function GuidedTour({
           target.tagName === "TEXTAREA" ||
           target.tagName === "SELECT" ||
           target.isContentEditable ||
-          target.getAttribute("role") === "tab")
+          target.closest('[role="tab"]') !== null)
       ) {
         return;
       }
 
       if (event.key === "ArrowLeft" && clampedIndex > 0) {
         event.preventDefault();
+        if (clampedIndex === 1) {
+          window.requestAnimationFrame(() => headingRef.current?.focus());
+        }
         onStepChange(clampedIndex - 1);
       } else if (event.key === "ArrowRight" && clampedIndex < total - 1) {
         event.preventDefault();
@@ -140,6 +167,19 @@ export function GuidedTour({
 
   const isFirst = clampedIndex === 0;
   const isLast = clampedIndex === total - 1;
+
+  const handlePrevious = () => {
+    if (clampedIndex <= 0) return;
+    if (clampedIndex === 1) {
+      window.requestAnimationFrame(() => headingRef.current?.focus());
+    }
+    onStepChange(clampedIndex - 1);
+  };
+
+  const handleResync = () => {
+    onNavigate(step.view, step.logicTab);
+    headingRef.current?.focus();
+  };
 
   return (
     <aside
@@ -180,12 +220,23 @@ export function GuidedTour({
       <p className="tour-body">{step.body}</p>
       <p className="tour-micro">{step.microAction}</p>
 
+      {offTarget && (
+        <div className="tour-resync">
+          <span className="tour-resync-text" role="status">
+            Cambiaste de vista manualmente.
+          </span>
+          <button type="button" className="btn btn-sm" onClick={handleResync}>
+            Volver al paso actual
+          </button>
+        </div>
+      )}
+
       <div className="tour-actions">
         <button
           type="button"
           className="btn"
           disabled={isFirst}
-          onClick={() => onStepChange(clampedIndex - 1)}
+          onClick={handlePrevious}
         >
           <span>Anterior</span>
         </button>

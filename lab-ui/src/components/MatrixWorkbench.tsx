@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Check, RotateCcw } from "lucide-react";
+import { MATRIX_REFERENCES } from "../data/logicNotations.ts";
 
 type Mode = "predict" | "reactive";
 
@@ -23,7 +24,10 @@ function approxEqual(rawGuess: string, expected: number): boolean {
 }
 
 function formatNum(value: number): string {
-  return Number.isInteger(value) ? String(value) : value.toFixed(4).replace(/\.?0+$/, "");
+  if (!Number.isFinite(value)) return String(value);
+  if (Math.abs(value) < TOL) return "0";
+  if (Number.isInteger(value)) return String(value);
+  return value.toFixed(6).replace(/\.?0+$/, "");
 }
 
 export function MatrixWorkbench() {
@@ -116,9 +120,11 @@ export function MatrixWorkbench() {
         </div>
         <h1 className="page-title">Capa lineal mínima: y = Wx + b</h1>
         <p className="page-subtitle">
-          Cada fila de W define una dirección y mide cuánto se alinea con x (proyección escalar
-          escalada por ||wᵢ||). El sesgo b desplaza el resultado. Trabaja primero en modo
-          predicción y después experimenta valores en modo reactivo.
+          Cuando wᵢ ≠ 0 y x ≠ 0, el producto punto wᵢᵀx = ||wᵢ|| ||x|| cos(θ) mide la alineación
+          con x escalada por ||wᵢ|| (si wᵢ = 0 o x = 0, el producto es 0). Equivalentemente, Wx
+          combina linealmente las columnas de W con pesos x₀ y x₁; el sesgo b desplaza el
+          resultado. Trabaja primero en modo predicción y después experimenta valores en modo
+          reactivo.
         </p>
       </header>
 
@@ -395,6 +401,31 @@ export function MatrixWorkbench() {
           )}
         </div>
       </section>
+
+      <details className="refs-disclosure">
+        <summary className="refs-summary">
+          Fuentes académicas y especificaciones primarias ({MATRIX_REFERENCES.length})
+        </summary>
+        <ul className="refs-list">
+          {MATRIX_REFERENCES.map((ref) => (
+            <li key={ref.id} className="refs-item">
+              <div className="refs-head">
+                <a
+                  className="resource-link"
+                  href={ref.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {ref.title}
+                  <span className="sr-only"> (se abre en nueva pestaña)</span>
+                </a>
+                <span className="refs-source">{ref.source}</span>
+              </div>
+              <p className="refs-scope">{ref.scope}</p>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }

@@ -7,6 +7,7 @@ export interface TourStep {
   readonly targetId: string;
   readonly view: ViewId;
   readonly logicTab?: LogicTab;
+  readonly matchAnyView?: boolean;
   readonly title: string;
   readonly body: string;
   readonly microAction: string;
@@ -19,7 +20,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     id: "nav",
     targetId: "sidebar-nav",
     view: "logic",
-    logicTab: "demorgan",
+    matchAnyView: true,
     title: "Tres mesas de trabajo y atajos",
     body: "Cada vista tiene su atajo numérico (1, 2, 3). El contador inferior muestra tu límite WIP y los módulos verificados leídos desde YAML.",
     microAction: "Pulsa 1, 2 o 3 en cualquier momento fuera de un campo de texto.",
@@ -28,7 +29,6 @@ export const TOUR_STEPS: readonly TourStep[] = [
     id: "notation",
     targetId: "notation-switcher",
     view: "logic",
-    logicTab: "demorgan",
     title: "Lógica agnóstica al lenguaje",
     body: "Por defecto se usa lógica formal (V = Verdadero, F = Falso). Puedes alternar en vivo a TypeScript, Python o Blood (pre-alpha) para ver la misma idea en cuatro sintaxis.",
     microAction: "Cambia entre Formal y Python para comprobar cómo solo cambia la escritura.",

@@ -1,6 +1,83 @@
 export type NotationId = "formal" | "typescript" | "python" | "blood";
 export type LogicTab = "demorgan" | "implication" | "quantifiers" | "code";
 
+export interface AcademicReference {
+  readonly id: string;
+  readonly title: string;
+  readonly source: string;
+  readonly url: string;
+  readonly scope: string;
+}
+
+export const LOGIC_REFERENCES: readonly AcademicReference[] = [
+  {
+    id: "sep-classical-logic",
+    title: "Classical Logic",
+    source: "Stanford Encyclopedia of Philosophy",
+    url: "https://plato.stanford.edu/entries/logic-classical/",
+    scope: "Sintaxis y semántica veritativo-funcional, Leyes de De Morgan y cuantificadores.",
+  },
+  {
+    id: "sep-conditionals",
+    title: "Indicative Conditionals",
+    source: "Stanford Encyclopedia of Philosophy",
+    url: "https://plato.stanford.edu/entries/conditionals/",
+    scope: "Distinción entre condicional material (¬A ∨ B) y causalidad en lenguaje natural.",
+  },
+  {
+    id: "mit-6042j",
+    title: "Mathematics for Computer Science (6.042J)",
+    source: "MIT OpenCourseWare (Lehman, Leighton y Meyer)",
+    url: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+    scope: "Contrapositivo, recíproco, contraejemplos y verdad vacua sobre conjuntos vacíos.",
+  },
+  {
+    id: "python-pep-285",
+    title: "PEP 285: Adding a bool type",
+    source: "Python Enhancement Proposals (python.org)",
+    url: "https://peps.python.org/pep-0285/",
+    scope: "bool hereda de int en Python; comprobar bool antes que int o float.",
+  },
+  {
+    id: "python-pep-484",
+    title: "PEP 484: Type Hints (Numeric Tower)",
+    source: "Python Enhancement Proposals (python.org)",
+    url: "https://peps.python.org/pep-0484/",
+    scope: "Subtipado estático int -> float -> complex (atajo del checker, no herencia en tiempo de ejecución).",
+  },
+  {
+    id: "python-pep-585",
+    title: "PEP 585: Type Hinting Generics In Standard Collections",
+    source: "Python Enhancement Proposals (python.org)",
+    url: "https://peps.python.org/pep-0585/",
+    scope: "Permite suscribir colecciones estándar como collections.abc.Sequence[T] desde Python 3.9.",
+  },
+  {
+    id: "blood-language-guide",
+    title: "Blood Language Guide (early pre-alpha)",
+    source: "anomalyco/blood (docs/guide/language.md, rama dev)",
+    url: "https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md",
+    scope: "Sintaxis verificada: pub struct, str, u64 (subconjunto finito 0..2⁶⁴-1 de ℕ), bool y declaraciones service sin cuerpo.",
+  },
+];
+
+export const MATRIX_REFERENCES: readonly AcademicReference[] = [
+  {
+    id: "mit-1806",
+    title: "Linear Algebra (18.06)",
+    source: "MIT OpenCourseWare (Gilbert Strang)",
+    url: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    scope: "Producto punto geométrico, combinación lineal de columnas y transformación afín Wx + b.",
+  },
+  {
+    id: "w3c-aria-apg",
+    title: "ARIA Authoring Practices Guide (APG)",
+    source: "W3C Web Accessibility Initiative",
+    url: "https://www.w3.org/WAI/ARIA/apg/",
+    scope: "Patrón de pestañas con teclado, regiones de estado y gestión de foco accesible.",
+  },
+];
+
 export interface LogicNotation {
   readonly id: NotationId;
   readonly label: string;
@@ -69,28 +146,31 @@ export const LOGIC_NOTATIONS: Readonly<Record<NotationId, LogicNotation>> = {
     contrapositive: "¬B → ¬A",
     converse: "B → A",
     quantAll: "∀u ∈ U, activeSessions(u) ≥ 1",
-    quantSome: "∃u ∈ U, activeSessions(u) = 0",
-    quantNegationNote: "¬(∀u P(u)) ≡ ∃u ¬P(u) sobre U con activeSessions ∈ ℕ",
+    quantSome: "∃u ∈ U, ¬(activeSessions(u) ≥ 1)",
+    quantNegationNote:
+      "¬(∀u P(u)) ≡ ∃u ¬P(u). Solo bajo el dominio s ∈ ℕ = {0, 1, 2, ...}, ¬(s ≥ 1) equivale a s = 0",
     codeTitle: "Especificación formal y verificación local",
     codeDesc:
-      "Primero fija el contrato lógico sin depender de sintaxis. Después tradúcelo a mano en TypeScript estricto dentro de practice/typescript/P1-E1-M01/logic.ts.",
+      "Primero fija el contrato lógico sin depender de sintaxis. Después tradúcelo a mano en TypeScript estricto (practice/typescript/P1-E1-M01/logic.ts) o Python 3.12 (practice/python_ds/P1-E1-M01/logic.py).",
     codeStub: `Contrato de acceso (3 variables booleanas)
   canAccessNegated(auth, admin, permiso) : bool
     equivalente sin negación externa a ¬(auth ∧ (admin ∨ permiso))
 
-Contrato de implicación
-  implies(A, B) : bool          ≡ A → B
+Contrato de implicación material
+  implies(A, B) : bool          ≡ A → B  (veritativo-funcional)
   contrapositive(A, B) : bool   ≡ ¬B → ¬A
 
-Contrato de cuantificadores sobre lista finita U (activeSessions ∈ ℕ)
+Contrato de cuantificadores sobre lista finita U
   everyUserHasActiveSession(U) : bool        ≡ ∀u ∈ U, activeSessions(u) ≥ 1
-  negatedEveryUserHasActiveSession(U) : bool ≡ ∃u ∈ U, activeSessions(u) = 0
+  negatedEveryUserHasActiveSession(U) : bool ≡ ∃u ∈ U, ¬(activeSessions(u) ≥ 1)
+  (si s ∈ ℕ, ¬(s ≥ 1) equivale a s = 0; para U = ∅, ∀ es V y ∃ es F)
 
 Contrato de discriminación por tipo
   describeValue(v : string | number | bool) : string`,
     codeCommands: [
       "npm run typecheck",
       "node --test practice/typescript/P1-E1-M01/logic.test.ts",
+      "python3 -m unittest -v practice/python_ds/P1-E1-M01/test_logic.py",
     ],
   },
   typescript: {
@@ -119,9 +199,9 @@ Contrato de discriminación por tipo
     contrapositive: "implies(!B, !A)",
     converse: "implies(B, A)",
     quantAll: "∀u: u.activeSessions >= 1",
-    quantSome: "∃u: u.activeSessions === 0",
+    quantSome: "∃u: !(u.activeSessions >= 1)",
     quantNegationNote:
-      "!users.every(u => u.activeSessions >= 1) === users.some(u => u.activeSessions === 0)",
+      "¬(∀u P(u)) ≡ ∃u ¬P(u). Con activeSessions ∈ ℕ, !(s >= 1) equivale a s === 0",
     codeTitle: "Siguiente paso en zona limpia (TypeScript estricto)",
     codeDesc:
       "Apaga el autocompletado de IA e implementa únicamente los contratos pendientes en practice/typescript/P1-E1-M01/logic.ts.",
@@ -173,12 +253,12 @@ export declare function describeValue(value: string | number | boolean): string;
     contrapositive: "implies(not B, not A)",
     converse: "implies(B, A)",
     quantAll: "∀u: u.active_sessions >= 1",
-    quantSome: "∃u: u.active_sessions == 0",
+    quantSome: "∃u: not (u.active_sessions >= 1)",
     quantNegationNote:
-      "not all(u.active_sessions >= 1 for u in users) == any(u.active_sessions == 0 for u in users)",
-    codeTitle: "Contratos equivalentes en Python 3.12",
+      "¬(∀u P(u)) ≡ ∃u ¬P(u). Con active_sessions ∈ ℕ, not (s >= 1) equivale a s == 0",
+    codeTitle: "Contratos ejecutables en Python 3.12",
     codeDesc:
-      "En Fase 1 la suite ejecutable de P1-E1-M01 corre en TypeScript y la de P2-E2-M01 corre en TypeScript y Python. Estas firmas evitan sombrear input() y usan Sequence para colecciones de solo lectura.",
+      "P1-E1-M01 tiene suite ejecutable en Python 3.12 (practice/python_ds/P1-E1-M01/logic.py). Estas firmas evitan sombrear input() y usan collections.abc.Sequence[T] (PEP 585) para colecciones de solo lectura.",
     codeStub: `from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -198,10 +278,14 @@ def implies(a: bool, b: bool) -> bool: ...
 def contrapositive(a: bool, b: bool) -> bool: ...
 def every_user_has_active_session(users: Sequence[UserSession]) -> bool: ...
 def negated_every_user_has_active_session(users: Sequence[UserSession]) -> bool: ...
+# PEP 285: bool es subclase de int; verifica bool antes que int/float
 def describe_value(value: str | int | float | bool) -> str: ...`,
-    codeCommands: ["node --test practice/typescript/P1-E1-M01/logic.test.ts"],
+    codeCommands: [
+      "python3 -m unittest -v practice/python_ds/P1-E1-M01/test_logic.py",
+      "node --test practice/typescript/P1-E1-M01/logic.test.ts",
+    ],
     codeStatusNote:
-      "La suite Python ejecutable actual (`npm run test:py`) verifica P2-E2-M01; P1-E1-M01 se ejecuta en TypeScript.",
+      "P1-E1-M01 es ejecutable en TypeScript y Python 3.12; `npm run test:py` ejecuta todos los módulos Python del repositorio.",
   },
   blood: {
     id: "blood",
@@ -229,29 +313,31 @@ def describe_value(value: str | int | float | bool) -> str: ...`,
     contrapositive: "implies(!B, !A)",
     converse: "implies(B, A)",
     quantAll: "∀u: u.active_sessions >= 1",
-    quantSome: "∃u: u.active_sessions == 0",
-    quantNegationNote: "!every_user_active(users) == has_inactive_user(users)",
+    quantSome: "∃u: !(u.active_sessions >= 1)",
+    quantNegationNote:
+      "¬(∀u P(u)) ≡ ∃u ¬P(u). Bajo el tipo u64 (enteros finitos 0..2⁶⁴-1), !(s >= 1) equivale a s == 0",
     codeTitle: "Contratos de referencia en Blood (early pre-alpha)",
     codeDesc:
-      "Blood separa funciones puras de efectos secundarios (omitir needs { ... } indica pureza). Se modela como trait de solo firmas para no inventar cuerpos ni métodos de stdlib; describe_value se omite porque los tipos suma en Blood difieren de las uniones TS.",
-    codeStub: `struct AccessInput {
+      "Contrastado con anomalyco/blood (docs/guide/language.md y README.md, rama dev, early pre-alpha): usa pub struct, str, u64 (subconjunto finito no negativo) y service sin cuerpo; omitir needs { ... } indica pureza. describe_value se omite porque los tipos suma en Blood difieren de las uniones TS.",
+    codeStub: `pub struct AccessInput {
     esta_autenticado: bool,
     es_admin: bool,
     tiene_permiso: bool,
 }
 
-struct UserSession {
-    name: String,
-    active_sessions: i32,
+// Estructura de dominio de ejemplo para P1-E1-M01 (cuantificadores no incluidos en service)
+pub struct UserSession {
+    name: str,
+    active_sessions: u64,
 }
 
-// Sin cláusula needs { ... }: firmas puras (solo referencia sintáctica)
-trait LogicContracts {
-    fn can_access_negated(input: AccessInput) -> bool;
-    fn implies(a: bool, b: bool) -> bool;
-    fn contrapositive(a: bool, b: bool) -> bool;
+// Sin cláusula needs { ... }: firmas puras (referencia anomalyco/blood README.md)
+service LogicContracts {
+    fn can_access_negated(input: AccessInput) -> bool
+    fn implies(a: bool, b: bool) -> bool
+    fn contrapositive(a: bool, b: bool) -> bool
 }`,
-    codeCommands: ["npm run test:ts"],
+    codeCommands: ["npm run test:ts", "npm run test:py"],
     codeStatusNote:
       "Blood está en early pre-alpha sin compilador instalado en este repositorio; los retos ejecutables permanecen en TypeScript y Python.",
   },

@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { RotateCcw, Check } from "lucide-react";
 import {
   LOGIC_NOTATIONS,
+  LOGIC_REFERENCES,
   NOTATION_ORDER,
   evalAccessExpanded,
   evalAccessOriginal,
@@ -485,9 +486,11 @@ export function LogicWorkbench({
           <section className="card">
             <h2 className="card-title">Implicación como promesa: contrapositivo vs. recíproco</h2>
             <p className="card-desc">
-              Piensa en <strong>A → B</strong> como una promesa: «si llueve (A), el suelo está
-              mojado (B)». La promesa solo se rompe cuando llueve ({notation.boolTrue}) y el suelo
-              está seco ({notation.boolFalse}). Completa las 3 columnas y comprueba cuál equivale
+              En lógica clásica, <strong>A → B</strong> es la <em>implicación material</em>{" "}
+              (veritativo-funcional, no causalidad física): solo es {notation.boolFalse} cuando{" "}
+              A es {notation.boolTrue} y B es {notation.boolFalse}. Cuando el antecedente A es{" "}
+              {notation.boolFalse}, la proposición resulta {notation.boolTrue} por{" "}
+              <strong>verdad vacua</strong>. Completa las 3 columnas y comprueba cuál equivale
               siempre a la implicación original.
             </p>
 
@@ -598,7 +601,7 @@ export function LogicWorkbench({
                 className={`feedback-note spaced-top-4 ${impScore === 12 ? "positive" : "negative"}`}
               >
                 {impScore === 12
-                  ? `Exacto (12/12). El contrapositivo (${notation.contrapositive}) coincide con ${notation.implication} en las 4 filas; el recíproco difiere en la fila 10 (suelo mojado sin lluvia).`
+                  ? `Exacto (12/12). El contrapositivo (${notation.contrapositive}) coincide con ${notation.implication} en las 4 filas; el recíproco difiere en las filas 01 (llueve y suelo seco) y 10 (suelo mojado sin lluvia).`
                   : `Acertaste ${impScore}/12. Recuerda: una implicación X → Y solo es ${notation.boolFalse} cuando X es ${notation.boolTrue} y Y es ${notation.boolFalse}.`}
               </div>
             )}
@@ -617,7 +620,12 @@ export function LogicWorkbench({
             <p className="card-desc">
               Frase objetivo: <strong>«Para todo usuario u, existe al menos una sesión activa.»</strong>{" "}
               Apaga la sesión de un usuario para comprobar cómo basta un solo contraejemplo para
-              romper un «para todo». Dominio supuesto: conteo entero no negativo (ℕ).
+              romper un «para todo». Dominio: conteo entero no negativo{" "}
+              <code>ℕ = {"{0, 1, 2, ...}"}</code> (fuera de ℕ, la negación exacta de{" "}
+              <code>s ≥ 1</code> es <code>¬(s ≥ 1)</code>, no <code>s = 0</code>). Sobre una
+              lista vacía <code>U = ∅</code>, el cuantificador universal es{" "}
+              <code>{notation.boolTrue}</code> por <strong>verdad vacua</strong> y el existencial
+              es <code>{notation.boolFalse}</code>.
             </p>
 
             <div className="user-grid spaced-top-4">
@@ -721,6 +729,31 @@ export function LogicWorkbench({
           </section>
         </div>
       )}
+
+      <details className="refs-disclosure">
+        <summary className="refs-summary">
+          Fuentes académicas y especificaciones primarias ({LOGIC_REFERENCES.length})
+        </summary>
+        <ul className="refs-list">
+          {LOGIC_REFERENCES.map((ref) => (
+            <li key={ref.id} className="refs-item">
+              <div className="refs-head">
+                <a
+                  className="resource-link"
+                  href={ref.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {ref.title}
+                  <span className="sr-only"> (se abre en nueva pestaña)</span>
+                </a>
+                <span className="refs-source">{ref.source}</span>
+              </div>
+              <p className="refs-scope">{ref.scope}</p>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }
