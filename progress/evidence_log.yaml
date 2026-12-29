@@ -1,18 +1,61 @@
 schema_version: "1.0"
-entries: []
+entries:
+  - id: "EV-001"
+    date: "2026-12-27"
+    module_id: "P0-E0-M01"
+    stage: from_scratch
+    status: verified
+    ai_assistance: "none"
+    artifact_path: "curriculum/modules/P0-E0-M01_sistema_estudio/by_hand.md"
+    secondary_artifacts: ["progress/progress.yaml"]
+    objective_proof: "Ritmo standard (~8 h/sem, fallback minimum), autoevaluación mate 3/5, meta 90d (lógica) y chequeo P5 (DevTools) registrados en by_hand.md y progress.yaml."
+    error_category: null
+    friction_or_bug_found: "Tendencia a sentirse obligado a preguntar rápido a la IA ante bloqueos."
+    takeaway: "Aplicar compuerta de 3 líneas y zona limpia antes de pedir pistas."
+    confidence_before: 3
+    confidence_after: 3
 
-# Ejemplo de entrada de defensa Feynman (descomentar y adaptar al registrar EV-002 tras EV-001 de from_scratch):
-# - id: "EV-002"
-#   date: "2026-12-27"
-#   module_id: "P0-E0-M01"
-#   stage: synthesis                 # by_hand | from_scratch | under_the_hood | synthesis
-#   status: verified                 # draft | verified | superseded
-#   ai_assistance: "adversarial_review" # none | socratic_hints | adversarial_review | guided_solution
-#   artifact_path: "curriculum/modules/P0-E0-M01_sistema_estudio/synthesis.md"
-#   secondary_artifacts: []
-#   objective_proof: "Resumen Feynman defendido ante Modo 3 y autopsia inicial de un obstáculo habitual."
-#   error_category: null             # intuition | notation | logic_or_types | implementation_bug | edge_case | null
-#   friction_or_bug_found: "Tendencia a abrir demasiados temas a la vez."
-#   takeaway: "Máximo 2 módulos principales en in_progress."
-#   confidence_before: 2             # Escala 1-5 de esta evidencia
-#   confidence_after: 4
+  - id: "EV-002"
+    date: "2026-12-27"
+    module_id: "P0-E0-M01"
+    stage: synthesis
+    status: verified
+    ai_assistance: "adversarial_review"
+    artifact_path: "curriculum/modules/P0-E0-M01_sistema_estudio/synthesis.md"
+    secondary_artifacts: ["curriculum/modules/P0-E0-M01_sistema_estudio/under_the_hood.md"]
+    objective_proof: "Mini-Feynman escrito en palabras propias y revisado en Modo 3 (refinamiento: recuperación activa + detección del eslabón lógico faltante) + autopsia inicial."
+    error_category: null
+    friction_or_bug_found: "Confianza declarada pendiente de confirmar; se usa 3/5 editable como base."
+    takeaway: "No saltar con IA el paso donde tu mente detecta el hueco lógico."
+    confidence_before: 3
+    confidence_after: 3
+
+  - id: "EV-003"
+    date: "2026-12-28"
+    module_id: "P1-E0-M01"
+    stage: from_scratch
+    status: verified
+    ai_assistance: "none"
+    artifact_path: "progress/assessments/E0_diagnostico_P1_logica.md"
+    secondary_artifacts: []
+    objective_proof: "Chequeo rápido sin ego de P1 completado honestamente: 0/5 temas dominados todavía (ninguno marcado como eximido)."
+    error_category: null
+    friction_or_bug_found: "Los temas formales (De Morgan, cuantificadores, contrapositivo, invariantes, FSM) nunca habían sido enseñados antes."
+    takeaway: "El diagnóstico sirve para medir punto de partida, no para aprobar a la fuerza: P1-E1-M01 y P1-E1-M02 arrancan desde cero."
+    confidence_before: 1
+    confidence_after: 2
+
+  - id: "EV-004"
+    date: "2026-12-28"
+    module_id: "P1-E0-M01"
+    stage: synthesis
+    status: verified
+    ai_assistance: "adversarial_review"
+    artifact_path: "progress/assessments/E0_diagnostico_P1_logica.md"
+    secondary_artifacts: []
+    objective_proof: "Calibración de punto de partida revisada: waived_via_e0=false; transición directa a P1-E1-M01 con enseñanza intuitiva e interactiva en lab-ui/."
+    error_category: "intuition"
+    friction_or_bug_found: "El formato de solo texto sin explicación previa resultaba poco motivador para empezar lógica."
+    takeaway: "Primero intuición y ejemplo guiado en mesa interactiva (lab-ui/), después práctica a mano y en código."
+    confidence_before: 1
+    confidence_after: 2

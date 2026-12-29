@@ -1,5 +1,6 @@
 # Diagnóstico Sin Ego `E0` — `P1` Lógica y Pensamiento Formal
 
+> **Resultado honesto (`2026-12-28`):** `0/5` temas dominados todavía → `waived_via_e0: false` para `P1-E1-M01` y `P1-E1-M02`. Ambos se aprenden desde cero con intuición, ejemplos reales y práctica interactiva en `lab-ui/`.
 > **Reglas:** resuelve sin IA ni buscador. Si no sabes uno, escribe `"no estoy seguro"` — eso es información valiosa, no un fracaso.
 > **Criterio de exención (`waived_via_e0`):** los Retos 1–3 evalúan base de `P1-E1-M01` y los Retos 4–5 evalúan base de `P1-E1-M02`. Solo se marca un módulo como eximido si resuelves con rigor sus retos correspondientes tras revisión en *Modo Revisor Adversarial*.
 

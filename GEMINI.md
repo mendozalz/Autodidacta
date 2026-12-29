@@ -15,6 +15,8 @@ Comandos locales:
 - `npm run test:ts` — `node --test "practice/typescript/**/*.test.ts"`.
 - `npm run test:py` — ejecuta todos los `practice/python_ds/**/test_*.py` vía `python3 -m unittest -v` (evaluación sin *short-circuit*, compatible con carpetas con guiones como `P2-E2-M01`).
 - `npm run validate` — `python3 scripts/validate_system.py` (esquemas YAML, DAG, WIP y estructura).
+- `npm run lab` — abre el MVP visual local **`lab-ui/`** (Vite + React + TS leyendo los YAML en vivo en `http://127.0.0.1:5173`).
+- `npm run lab:build` — compila `lab-ui/` para verificar producción.
 
 ## 2. Convenciones Canónicas
 

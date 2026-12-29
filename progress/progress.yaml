@@ -12,30 +12,30 @@ active_wip_limit: 2
 
 modules:
   P0-E0-M01:
-    status: available                      # locked | available | in_progress | paused | verified | mastered
+    status: verified                       # locked | available | in_progress | paused | verified | mastered
     waived_via_e0: false
     waived_assessment_ref: null
-    started_at: null
-    completed_at: null
+    started_at: "2026-12-27"
+    completed_at: "2026-12-27"
     stages_completed:
-      by_hand: false
-      from_scratch: false
-      under_the_hood: false
-      synthesis: false
-    confidence_before: null
-    confidence_after: null
-    feynman_defense_evidence_id: null
+      by_hand: true
+      from_scratch: true
+      under_the_hood: true
+      synthesis: true
+    confidence_before: 3
+    confidence_after: 3
+    feynman_defense_evidence_id: "EV-002"
     review_schedule:
-      interval_days: null
-      next_review_at: null
+      interval_days: 3
+      next_review_at: "2026-12-30"
       review_count: 0
-    notes: "Primer paso: arrancar aquí para calibrar ritmo y abrir los 3 diagnósticos E0."
+    notes: "8 h/sem (standard, fallback a minimum); mate ~3/5; meta 90d: desarrollar lógica; P5 base: DevTools (no experto); confidence_after=3 editable."
 
-  P1-E0-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
-  P2-E0-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
-  P4-E0-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P1-E0-M01: { status: verified, waived_via_e0: false, waived_assessment_ref: null, started_at: "2026-12-27", completed_at: "2026-12-28", stages_completed: { by_hand: true, from_scratch: true, under_the_hood: true, synthesis: true }, confidence_before: 1, confidence_after: 2, feynman_defense_evidence_id: "EV-004", review_schedule: { interval_days: 7, next_review_at: "2027-01-04", review_count: 0 }, notes: "Diagnóstico honesto 0/5: todos los temas de P1 son nuevos; se enseñan desde cero con intuición y lab-ui/." }
+  P2-E0-M01: { status: available, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "Desbloqueado al verificar P0-E0-M01." }
+  P4-E0-M01: { status: available, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "Desbloqueado al verificar P0-E0-M01." }
 
-  P1-E1-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
+  P1-E1-M01: { status: in_progress, waived_via_e0: false, waived_assessment_ref: null, started_at: "2026-12-28", completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: 1, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "Módulo activo principal: aprender De Morgan, implicación, contrapositivo, cuantificadores y type narrowing TS desde cero." }
   P1-E1-M02: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
   P2-E1-M01: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }
   P2-E1-M02: { status: locked, waived_via_e0: false, waived_assessment_ref: null, started_at: null, completed_at: null, stages_completed: { by_hand: false, from_scratch: false, under_the_hood: false, synthesis: false }, confidence_before: null, confidence_after: null, feynman_defense_evidence_id: null, review_schedule: { interval_days: null, next_review_at: null, review_count: 0 }, notes: "" }

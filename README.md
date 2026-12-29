@@ -90,7 +90,7 @@ Para no confundir el avance del **estudiante** con la madurez técnica de la **h
 | Grafo de conocimiento (`Graphify`) | Activo (`Fase 1`) | `graphify-out/` local (`graph.json`, `GRAPH_REPORT.md`, `graph.html`; ignorado en Git para mantener limpio el repo público) |
 | Skills UI/UX (`unslop-anything` + `unslop`) | Instaladas (`.agents/skills/`) | Listas bajo demanda para `lab-ui/` (`Fase 2`) y proyectos React Native |
 | Primer Corte Vertical (`E0` + `P2-E2-M01` + `RES-001`–`003`) | Activo (`Fase 1`) | `curriculum/`, `progress/`, `resources/`, `practice/` (solo stubs + tests, cero spoilers) |
-| Interfaz web local "By Hand" (`lab-ui/`) | No creado (intencional) | Solo tras cumplir la compuerta de salida de `Fase 1` |
+| Interfaz web local "By Hand" (`lab-ui/`) | Activo (MVP adelantado) | Vite + React + TS leyendo los YAML en vivo (`npm run lab`), diseñado con `unslop` + `unslop-anything` |
 | Entornos aislados Docker para RE | No creado (intencional) | Planificado para `Fase 3` |
 
 ## 6. Siguiente Paso y Preferencias Editables

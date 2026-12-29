@@ -1,6 +1,8 @@
 # Excluir dependencias, build y skills externas de terceros del grafo de Autodidacta
 node_modules/
+lab-ui/node_modules/
 dist/
+lab-ui/dist/
 .git/
 __pycache__/
 .pytest_cache/

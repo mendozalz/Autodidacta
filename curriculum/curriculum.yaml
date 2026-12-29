@@ -112,9 +112,25 @@ modules:
     curriculum_stage: E1
     prerequisites: ["P1-E0-M01"]
     estimated_hours: 5
-    content_ready: false
+    content_ready: true
     tags: ["logica", "pruebas", "typescript"]
-    resources: []
+    pedagogical_framing:
+      historical_motivation: "Evitar errores silenciosos en reglas de negocio y condiciones compuestas separando la forma lógica del ruido del lenguaje cotidiano"
+      visual_intuition: "Interruptores en serie (&&) y paralelo (||) para De Morgan; promesa A -> B para implicación; .every()/.some() para cuantificadores"
+      counterexample_prompt: "¿Por qué !(A && B) no equivale a !A && !B? ¿Y por qué [].every(...) devuelve true en JavaScript?"
+    paths:
+      module_dir: "curriculum/modules/P1-E1-M01_proposiciones_pruebas"
+      practice_ts: "practice/typescript/P1-E1-M01"
+    stages:
+      by_hand: "Completar tablas de verdad 2x2/3-vars, contrapositivo/recíproco y dualidad ∀/∃ en lab-ui/ o by_hand.md"
+      from_scratch: "Implementar canAccessNegated, implies, contrapositive, cuantificadores y describeValue en TypeScript estricto con node --test"
+      under_the_hood: "Observar cortocircuito en Node/V8 y type narrowing en tiempo de compilación con tsc --noEmit"
+      synthesis: "Explicar De Morgan, contrapositivo y .every/.some en Feynman + contraejemplo y revisión adversarial"
+    exit_criteria:
+      - "Tablas de De Morgan, implicación y reto de cuantificadores resueltos sin ayuda en lab-ui/ o papel"
+      - "Suite TS estricto de logic.test.ts en verde con ai_assistance: none"
+      - "Defensa Feynman registrada en evidence_log.yaml"
+    resources: ["RES-003"]
 
   - id: "P1-E1-M02"
     title: "Inducción, invariantes y FSM (uniones discriminadas/never)"

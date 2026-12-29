@@ -1,6 +1,8 @@
 # Dependencias y build
 node_modules/
+lab-ui/node_modules/
 dist/
+lab-ui/dist/
 .venv/
 
 # Python

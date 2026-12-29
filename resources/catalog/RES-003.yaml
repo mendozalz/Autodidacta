@@ -11,7 +11,7 @@ completed_at: null
 archived_reason: null
 pillars: [P0, P1, P2]
 curriculum_stage: E0
-mapped_modules: ["P0-E0-M01", "P2-E1-M01", "P2-E2-M01"]
+mapped_modules: ["P0-E0-M01", "P1-E1-M01", "P2-E1-M01", "P2-E2-M01"]
 evidence_ids: []
 time_estimate_min: 25
 cost: "free"
