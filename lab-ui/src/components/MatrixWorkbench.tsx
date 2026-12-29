@@ -1,52 +1,109 @@
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { Check, RotateCcw } from "lucide-react";
 
 type Mode = "predict" | "reactive";
 
+const TOL = 1e-6;
+const MODE_TABS: readonly { readonly id: Mode; readonly label: string }[] = [
+  { id: "predict", label: "Predicción a mano" },
+  { id: "reactive", label: "Flujo reactivo" },
+];
+
+function parseFinite(raw: string): number {
+  if (raw.trim() === "") return 0;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function approxEqual(rawGuess: string, expected: number): boolean {
+  if (rawGuess.trim() === "") return false;
+  const parsed = Number(rawGuess);
+  if (!Number.isFinite(parsed)) return false;
+  return Math.abs(parsed - expected) <= TOL;
+}
+
+function formatNum(value: number): string {
+  return Number.isInteger(value) ? String(value) : value.toFixed(4).replace(/\.?0+$/, "");
+}
+
 export function MatrixWorkbench() {
   const [mode, setMode] = useState<Mode>("predict");
-  const [w00, setW00] = useState(1);
-  const [w01, setW01] = useState(3);
-  const [w10, setW10] = useState(-2);
-  const [w11, setW11] = useState(4);
-  const [x0, setX0] = useState(2);
-  const [x1, setX1] = useState(-1);
-  const [b0, setB0] = useState(0);
-  const [b1, setB1] = useState(1);
+  const tabRefs = useRef<Partial<Record<Mode, HTMLButtonElement | null>>>({});
+
+  const [w00Str, setW00Str] = useState("1");
+  const [w01Str, setW01Str] = useState("3");
+  const [w10Str, setW10Str] = useState("-2");
+  const [w11Str, setW11Str] = useState("4");
+  const [x0Str, setX0Str] = useState("2");
+  const [x1Str, setX1Str] = useState("-1");
+  const [b0Str, setB0Str] = useState("0");
+  const [b1Str, setB1Str] = useState("1");
+  const [perturbed, setPerturbed] = useState(false);
 
   const [guessY0, setGuessY0] = useState("");
   const [guessY1, setGuessY1] = useState("");
   const [checked, setChecked] = useState(false);
 
+  const w00 = parseFinite(w00Str);
+  const w01 = parseFinite(w01Str);
+  const w10 = parseFinite(w10Str);
+  const w11 = parseFinite(w11Str);
+  const x0 = parseFinite(x0Str);
+  const x1 = parseFinite(x1Str);
+  const b0 = parseFinite(b0Str);
+  const b1 = parseFinite(b1Str);
+
   const y0 = w00 * x0 + w01 * x1 + b0;
   const y1 = w10 * x0 + w11 * x1 + b1;
 
-  const y0Ok = guessY0.trim() !== "" && Number(guessY0) === y0;
-  const y1Ok = guessY1.trim() !== "" && Number(guessY1) === y1;
+  const canCheck =
+    guessY0.trim() !== "" &&
+    guessY1.trim() !== "" &&
+    Number.isFinite(Number(guessY0)) &&
+    Number.isFinite(Number(guessY1));
 
-  const parseNum = (raw: string): number => {
-    const n = Number(raw);
-    return Number.isFinite(n) ? n : 0;
-  };
+  const y0Ok = approxEqual(guessY0, y0);
+  const y1Ok = approxEqual(guessY1, y1);
 
   const resetBase = () => {
-    setW00(1);
-    setW01(3);
-    setW10(-2);
-    setW11(4);
-    setX0(2);
-    setX1(-1);
-    setB0(0);
-    setB1(1);
+    setW00Str("1");
+    setW01Str("3");
+    setW10Str("-2");
+    setW11Str("4");
+    setX0Str("2");
+    setX1Str("-1");
+    setB0Str("0");
+    setB1Str("1");
+    setPerturbed(false);
     setGuessY0("");
     setGuessY1("");
     setChecked(false);
   };
 
   const applyPerturbation = () => {
-    setW01(5);
+    const nextVal = w01 === 5 ? 3 : 5;
+    setW01Str(String(nextVal));
+    setPerturbed(nextVal !== 3);
     setChecked(false);
     setMode("reactive");
+  };
+
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    idx: number,
+  ) => {
+    let nextIdx: number | null = null;
+    if (event.key === "ArrowRight") nextIdx = (idx + 1) % MODE_TABS.length;
+    if (event.key === "ArrowLeft")
+      nextIdx = (idx - 1 + MODE_TABS.length) % MODE_TABS.length;
+    if (event.key === "Home") nextIdx = 0;
+    if (event.key === "End") nextIdx = MODE_TABS.length - 1;
+    if (nextIdx === null) return;
+    const nextItem = MODE_TABS[nextIdx];
+    if (!nextItem) return;
+    event.preventDefault();
+    setMode(nextItem.id);
+    tabRefs.current[nextItem.id]?.focus();
   };
 
   return (
@@ -66,27 +123,37 @@ export function MatrixWorkbench() {
       </header>
 
       <div className="tablist" role="tablist" aria-label="Modo de la rejilla matricial">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "predict"}
-          className="tab-btn"
-          onClick={() => setMode("predict")}
-        >
-          Predicción a mano
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "reactive"}
-          className="tab-btn"
-          onClick={() => setMode("reactive")}
-        >
-          Flujo reactivo
-        </button>
+        {MODE_TABS.map((item, idx) => {
+          const selected = mode === item.id;
+          return (
+            <button
+              key={item.id}
+              ref={(el) => {
+                tabRefs.current[item.id] = el;
+              }}
+              id={`matrix-tab-${item.id}`}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              aria-controls="matrix-panel"
+              tabIndex={selected ? 0 : -1}
+              className="tab-btn"
+              onClick={() => setMode(item.id)}
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
+            >
+              {item.label}
+            </button>
+          );
+        })}
       </div>
 
-      <section className="card">
+      <section
+        id="matrix-panel"
+        role="tabpanel"
+        aria-labelledby={`matrix-tab-${mode}`}
+        className="card"
+        data-tour="matrix-workbench"
+      >
         <div className="matrix-layout">
           <div className="matrix-group">
             <span className="matrix-label">W (2×2)</span>
@@ -96,9 +163,10 @@ export function MatrixWorkbench() {
                 <input
                   className="num-input"
                   type="number"
-                  value={w00}
+                  step="any"
+                  value={w00Str}
                   onChange={(e) => {
-                    setW00(parseNum(e.target.value));
+                    setW00Str(e.target.value);
                     setChecked(false);
                   }}
                 />
@@ -106,11 +174,13 @@ export function MatrixWorkbench() {
               <label className="num-cell">
                 <span className="num-index">w₀₁</span>
                 <input
-                  className={`num-input ${w01 === 5 ? "highlight" : ""}`}
+                  className={`num-input ${perturbed ? "highlight" : ""}`}
                   type="number"
-                  value={w01}
+                  step="any"
+                  value={w01Str}
                   onChange={(e) => {
-                    setW01(parseNum(e.target.value));
+                    setW01Str(e.target.value);
+                    setPerturbed(false);
                     setChecked(false);
                   }}
                 />
@@ -120,9 +190,10 @@ export function MatrixWorkbench() {
                 <input
                   className="num-input"
                   type="number"
-                  value={w10}
+                  step="any"
+                  value={w10Str}
                   onChange={(e) => {
-                    setW10(parseNum(e.target.value));
+                    setW10Str(e.target.value);
                     setChecked(false);
                   }}
                 />
@@ -132,9 +203,10 @@ export function MatrixWorkbench() {
                 <input
                   className="num-input"
                   type="number"
-                  value={w11}
+                  step="any"
+                  value={w11Str}
                   onChange={(e) => {
-                    setW11(parseNum(e.target.value));
+                    setW11Str(e.target.value);
                     setChecked(false);
                   }}
                 />
@@ -154,9 +226,10 @@ export function MatrixWorkbench() {
                 <input
                   className="num-input"
                   type="number"
-                  value={x0}
+                  step="any"
+                  value={x0Str}
                   onChange={(e) => {
-                    setX0(parseNum(e.target.value));
+                    setX0Str(e.target.value);
                     setChecked(false);
                   }}
                 />
@@ -166,9 +239,10 @@ export function MatrixWorkbench() {
                 <input
                   className="num-input"
                   type="number"
-                  value={x1}
+                  step="any"
+                  value={x1Str}
                   onChange={(e) => {
-                    setX1(parseNum(e.target.value));
+                    setX1Str(e.target.value);
                     setChecked(false);
                   }}
                 />
@@ -188,9 +262,10 @@ export function MatrixWorkbench() {
                 <input
                   className="num-input"
                   type="number"
-                  value={b0}
+                  step="any"
+                  value={b0Str}
                   onChange={(e) => {
-                    setB0(parseNum(e.target.value));
+                    setB0Str(e.target.value);
                     setChecked(false);
                   }}
                 />
@@ -200,9 +275,10 @@ export function MatrixWorkbench() {
                 <input
                   className="num-input"
                   type="number"
-                  value={b1}
+                  step="any"
+                  value={b1Str}
                   onChange={(e) => {
-                    setB1(parseNum(e.target.value));
+                    setB1Str(e.target.value);
                     setChecked(false);
                   }}
                 />
@@ -210,17 +286,18 @@ export function MatrixWorkbench() {
             </div>
           </div>
         </div>
+        <p className="scroll-hint">Desliza horizontalmente la rejilla si la pantalla es estrecha.</p>
 
-        <div style={{ marginTop: 20 }}>
+        <div className="spaced-top-5">
           {mode === "predict" ? (
             <>
               <div className="btn-row">
                 <label className="num-cell">
                   <span className="num-index">Tu predicción y₀</span>
                   <input
-                    className="num-input"
-                    style={{ width: 96 }}
+                    className="num-input num-input-wide"
                     type="number"
+                    step="any"
                     value={guessY0}
                     placeholder="?"
                     onChange={(e) => {
@@ -232,9 +309,9 @@ export function MatrixWorkbench() {
                 <label className="num-cell">
                   <span className="num-index">Tu predicción y₁</span>
                   <input
-                    className="num-input"
-                    style={{ width: 96 }}
+                    className="num-input num-input-wide"
                     type="number"
+                    step="any"
                     value={guessY1}
                     placeholder="?"
                     onChange={(e) => {
@@ -245,8 +322,8 @@ export function MatrixWorkbench() {
                 </label>
                 <button
                   type="button"
-                  className="btn btn-primary"
-                  style={{ alignSelf: "flex-end" }}
+                  className="btn btn-primary align-end"
+                  disabled={!canCheck}
                   onClick={() => setChecked(true)}
                 >
                   <Check size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -254,8 +331,7 @@ export function MatrixWorkbench() {
                 </button>
                 <button
                   type="button"
-                  className="btn"
-                  style={{ alignSelf: "flex-end" }}
+                  className="btn align-end"
                   onClick={resetBase}
                 >
                   <RotateCcw size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -264,38 +340,39 @@ export function MatrixWorkbench() {
               </div>
               {checked && (
                 <div
-                  className={`feedback-note ${y0Ok && y1Ok ? "positive" : "negative"}`}
-                  style={{ marginTop: 16 }}
+                  role="status"
+                  aria-live="polite"
+                  className={`feedback-note spaced-top-4 ${y0Ok && y1Ok ? "positive" : "negative"}`}
                 >
                   {y0Ok && y1Ok
-                    ? `Correcto: y = [${y0}, ${y1}]. Cambia a Flujo reactivo y prueba la perturbación w₀₁ = 5.`
-                    : `Resultado real pendiente de ajustar: y₀ es ${y0Ok ? "correcto" : "incorrecto"}, y₁ es ${y1Ok ? "correcto" : "incorrecto"}. Revisa fila por columna en papel.`}
+                    ? `Correcto: y = [${formatNum(y0)}, ${formatNum(y1)}]. Cambia a Flujo reactivo y prueba la perturbación de w₀₁.`
+                    : `Resultado pendiente de ajustar: y₀ es ${y0Ok ? "correcto" : "incorrecto"}, y₁ es ${y1Ok ? "correcto" : "incorrecto"}. Revisa fila por columna en papel.`}
                 </div>
               )}
             </>
           ) : (
             <>
-              <div className="btn-row" style={{ marginBottom: 16 }}>
+              <div className="btn-row spaced-bottom-4">
                 <div className="num-cell">
                   <span className="num-index">y₀</span>
-                  <div className="num-output">{y0}</div>
+                  <div className="num-output">{formatNum(y0)}</div>
                 </div>
                 <div className="num-cell">
                   <span className="num-index">y₁</span>
-                  <div className="num-output">{y1}</div>
+                  <div className="num-output">{formatNum(y1)}</div>
                 </div>
                 <button
                   type="button"
-                  className="btn btn-primary"
-                  style={{ alignSelf: "flex-end" }}
+                  className="btn btn-primary align-end"
                   onClick={applyPerturbation}
                 >
-                  Perturbar w₀₁: 3 → 5
+                  {w01 === 5
+                    ? "Restaurar w₀₁: 5 a 3"
+                    : `Perturbar w₀₁: ${formatNum(w01)} a 5`}
                 </button>
                 <button
                   type="button"
-                  className="btn"
-                  style={{ alignSelf: "flex-end" }}
+                  className="btn align-end"
                   onClick={resetBase}
                 >
                   <RotateCcw size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -304,12 +381,14 @@ export function MatrixWorkbench() {
               </div>
               <div className="step-list">
                 <div className="step-row">
-                  y₀ = ({w00})({x0}) + ({w01})({x1}) + ({b0}) = {w00 * x0} + {w01 * x1} + {b0} ={" "}
-                  {y0}
+                  y₀ = ({formatNum(w00)})({formatNum(x0)}) + ({formatNum(w01)})({formatNum(x1)}) + (
+                  {formatNum(b0)}) = {formatNum(w00 * x0)} + {formatNum(w01 * x1)} +{" "}
+                  {formatNum(b0)} = {formatNum(y0)}
                 </div>
                 <div className="step-row">
-                  y₁ = ({w10})({x0}) + ({w11})({x1}) + ({b1}) = {w10 * x0} + {w11 * x1} + {b1} ={" "}
-                  {y1}
+                  y₁ = ({formatNum(w10)})({formatNum(x0)}) + ({formatNum(w11)})({formatNum(x1)}) + (
+                  {formatNum(b1)}) = {formatNum(w10 * x0)} + {formatNum(w11 * x1)} +{" "}
+                  {formatNum(b1)} = {formatNum(y1)}
                 </div>
               </div>
             </>

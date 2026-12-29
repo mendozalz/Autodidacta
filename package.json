@@ -10,7 +10,8 @@
     "test:py": "python3 -c \"import glob, subprocess, sys; files = sorted(glob.glob('practice/python_ds/**/test_*.py', recursive=True)); codes = [subprocess.call([sys.executable, '-m', 'unittest', '-v', f]) for f in files]; sys.exit(0 if files and all(c == 0 for c in codes) else 1)\"",
     "validate": "python3 scripts/validate_system.py",
     "lab": "npm --prefix lab-ui run dev",
-    "lab:build": "npm --prefix lab-ui run build"
+    "lab:build": "npm --prefix lab-ui run build",
+    "lab:test": "npm --prefix lab-ui run test"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

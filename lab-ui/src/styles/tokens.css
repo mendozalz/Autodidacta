@@ -22,8 +22,9 @@
   --accent-soft: rgba(154, 52, 18, 0.09);
 
   /* Semantic */
-  --positive: #15803d;
-  --positive-soft: rgba(21, 128, 61, 0.09);
+  --positive: #166534;
+  --positive-soft: rgba(22, 101, 52, 0.09);
+  --positive-border: rgba(22, 101, 52, 0.35);
   --negative: #b91c1c;
   --negative-soft: rgba(185, 28, 28, 0.09);
 
@@ -80,8 +81,9 @@
 
   --positive: #4cc38a;
   --positive-soft: rgba(76, 195, 138, 0.12);
-  --negative: #e5484d;
-  --negative-soft: rgba(229, 72, 77, 0.12);
+  --positive-border: rgba(76, 195, 138, 0.35);
+  --negative: #f27477;
+  --negative-soft: rgba(242, 116, 119, 0.12);
 
   --shadow-sm: none;
   --shadow-panel: none;

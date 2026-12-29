@@ -1,12 +1,16 @@
-import { Binary, Grid2x2, Map, Moon, Sun } from "lucide-react";
+import { Binary, Compass, Grid2x2, Map, Moon, Sun } from "lucide-react";
+import type { ViewId } from "../data/tourSteps.ts";
 
-export type ViewId = "logic" | "matrix" | "roadmap";
+export type { ViewId };
 
 interface SidebarProps {
   activeView: ViewId;
   onSelect: (view: ViewId) => void;
   theme: "light" | "dark";
   onToggleTheme: () => void;
+  tourOpen: boolean;
+  tourCompleted: boolean;
+  onOpenTour: () => void;
   wipActive: number;
   wipLimit: number;
   verifiedCount: number;
@@ -24,6 +28,9 @@ export function Sidebar({
   onSelect,
   theme,
   onToggleTheme,
+  tourOpen,
+  tourCompleted,
+  onOpenTour,
   wipActive,
   wipLimit,
   verifiedCount,
@@ -39,7 +46,11 @@ export function Sidebar({
       </div>
 
       <div className="nav-section-label">Mesa de trabajo</div>
-      <nav className="nav-list" aria-label="Vistas del laboratorio">
+      <nav
+        className="nav-list"
+        aria-label="Vistas del laboratorio"
+        data-tour="sidebar-nav"
+      >
         {NAV_ITEMS.map(({ id, label, key, icon: Icon }) => (
           <button
             key={id}
@@ -68,6 +79,25 @@ export function Sidebar({
             {verifiedCount}/{totalModules}
           </dd>
         </dl>
+        <button
+          type="button"
+          className="nav-item tour-trigger"
+          aria-pressed={tourOpen}
+          aria-label={
+            tourOpen
+              ? "Cerrar guía rápida"
+              : tourCompleted
+                ? "Repetir guía rápida"
+                : "Abrir guía rápida"
+          }
+          onClick={onOpenTour}
+        >
+          <Compass size={16} strokeWidth={1.5} aria-hidden="true" />
+          <span className="nav-label">Guía rápida</span>
+          <span className="keycap" aria-hidden="true">
+            ?
+          </span>
+        </button>
         <button
           type="button"
           className="theme-toggle"
