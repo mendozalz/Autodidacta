@@ -1,7 +1,22 @@
 # `P0-E0-M01` — Sistema de Estudio, Bitácora y Chequeo Rápido `P3`/`P5`
 
 > **Etapa:** `E0` · **Pilar:** `P0` (Capacidad de Aprendizaje) · **Duración estimada:** `2 h`
-> **Prerequisitos:** ninguno · **Recurso vinculado:** `RES-003` (Einstickman)
+> **Prerequisitos:** ninguno · **Recursos vinculados:** `RES-003` (Einstickman), `RES-004` (Karpicke y Roediger, *Science* 2008)
+
+## Ficha de la Lección
+
+- **Introducción:** establece una rutina sostenible basada en recuperación activa (*testing effect*) y evidencia verificable, para avanzar sin caer en la ilusión de competencia de releer o copiar soluciones.
+- **Qué aprenderás:**
+  - Diseñar un ritmo semanal sostenible (`standard` / `minimum`) que evite rachas en cero.
+  - Distinguir consumo pasivo (ver tutoriales) de recuperación activa medible.
+  - Registrar fricciones reales en bitácora y evidencia objetiva para reducir el síndrome del impostor.
+- **Para qué sirve en la vida real y qué carreras abarca:** onboarding técnico autónomo en repositorios desconocidos, preparación estructurada de entrevistas/certificaciones y documentación técnica trazable (`ADR`, *postmortems*, *runbooks*). Relevante en **Ingeniería de Software**, **Data Science / ML**, **Tech Lead / Staff Engineer** e **Investigación aplicada**.
+- **Contrastes externos verificados:**
+  - `RES-004` (paper, *Science* 2008): [The critical importance of retrieval for learning — Karpicke y Roediger (PubMed)](https://pubmed.ncbi.nlm.nih.gov/18276894/).
+  - `RES-003`: [Einstickman — Cómo estudiar matemáticas desde cero](https://www.youtube.com/watch?v=1WTzR3hHZxA) (enfoque visual de comprensión antes de memorizar).
+- **Aporte de rigor (trampa real y señal de dominio):**
+  - *Trampa habitual:* estudiar 6 temas en paralelo y confundir familiaridad visual con dominio real; ante un editor vacío sin autocompletado se bloquea todo.
+  - *Señal de dominio:* puedes cerrar los apuntes, reconstruir las 3 ideas centrales y superar una verificación objetiva con tu propio intento (`ai_assistance: none`).
 
 ## Encuadre Pedagógico (5 Momentos)
 

@@ -1,6 +1,6 @@
 schema_version: "1.0"
 project: "Autodidacta"
-updated_at: "2026-12-26"
+updated_at: "2026-12-29"
 
 pillars:
   - id: P0
@@ -46,7 +46,25 @@ modules:
     exit_criteria:
       - "Disponibilidad semanal y pace_mode confirmados en progress.yaml"
       - "Chequeo rápido P3/P5 completado y primera entrada EV-001 registrada"
-    resources: ["RES-003"]
+    lesson_brief:
+      overview: "Establece una rutina sostenible basada en recuperación activa (testing effect) y evidencia verificable, para avanzar sin caer en la ilusión de competencia de releer o copiar soluciones."
+      learning_outcomes:
+        - "Diseñar un ritmo semanal sostenible (standard / minimum) que evite rachas en cero"
+        - "Distinguir entre consumo pasivo (ver tutoriales) y recuperación activa medible"
+        - "Registrar fricciones reales en bitácora y evidencia objetiva para reducir el síndrome del impostor"
+      real_world_applications:
+        - "Onboarding técnico autónomo en repositorios y tecnologías nuevas en el trabajo"
+        - "Preparación estructurada de entrevistas técnicas y certificaciones de ingeniería"
+        - "Documentación técnica personal (ADR, postmortems y runbooks) con trazabilidad"
+      careers:
+        - "Ingeniería de Software"
+        - "Data Science / ML"
+        - "Tech Lead / Staff Engineer"
+        - "Investigación aplicada"
+      contrast_resources: ["RES-004", "RES-003"]
+      production_trap: "Estudiar 6 temas en paralelo y confundir familiaridad visual con dominio real: al abrir un editor vacío sin autocompletado se bloquea todo."
+      mastery_signal: "Puedes cerrar los apuntes, reconstruir las 3 ideas centrales y superar una verificación objetiva con tu propio intento (ai_assistance: none)."
+    resources: ["RES-003", "RES-004"]
 
   - id: "P1-E0-M01"
     title: "Diagnóstico lógico"
@@ -121,16 +139,38 @@ modules:
     paths:
       module_dir: "curriculum/modules/P1-E1-M01_proposiciones_pruebas"
       practice_ts: "practice/typescript/P1-E1-M01"
+      practice_python_ds: "practice/python_ds/P1-E1-M01"
+    lesson_brief:
+      overview: "Construye las bases de lógica clásica (proposiciones, Leyes de De Morgan, implicación material, contrapositivo y cuantificadores) desde cero y de forma independiente del lenguaje antes de pasar a código."
+      learning_outcomes:
+        - "Evaluar tablas de verdad 2x2 y 3 variables y aplicar las Leyes de De Morgan sin errores"
+        - "Distinguir implicación material (A -> B), contrapositivo, recíproco y verdad vacua"
+        - "Negar cuantificadores universales y existenciales explicando el dominio supuesto (ℕ vs valores generales)"
+        - "Traducir reglas lógicas a contratos verificables con type narrowing en TS y Python 3.12 (PEP 285)"
+      real_world_applications:
+        - "Reglas de autorización, permisos (RBAC/ABAC) y validaciones de acceso en APIs y apps móviles"
+        - "Filtros SQL WHERE, pipelines de datos y validaciones de calidad sin bugs de negación"
+        - "Invariantes de negocio, tests basados en propiedades y diseño de máquinas de estado"
+        - "Control de flujos complejos y prevención de estados imposibles mediante tipos estrictos"
+      careers:
+        - "Backend / Frontend / Mobile (React Native)"
+        - "Data Engineering y SQL"
+        - "QA / SDET y Verificación Formal"
+        - "Seguridad / AppSec"
+        - "Compiladores y Sistemas"
+      contrast_resources: ["RES-005", "RES-003"]
+      production_trap: "Negar conjunciones distribuyendo mal el operador, confundir el recíproco con el contrapositivo (comprueba qué combinaciones de verdad los separan) o asumir sin verificar qué devuelve un cuantificador universal sobre una lista vacía."
+      mastery_signal: "Derivas en papel las equivalencias y el contraejemplo mínimo sin consultar apuntes y pasas la suite TDD principal en TypeScript con ai_assistance: none (y opcionalmente su paridad en Python 3.12)."
     stages:
       by_hand: "Completar tablas de verdad 2x2/3-vars, contrapositivo/recíproco y dualidad ∀/∃ en lab-ui/ o by_hand.md"
-      from_scratch: "Implementar canAccessNegated, implies, contrapositive, cuantificadores y describeValue en TypeScript estricto con node --test"
+      from_scratch: "Implementar canAccessNegated, implies, contrapositive, cuantificadores y describeValue en TypeScript estricto con node --test (y opcionalmente en Python 3.12 con unittest)"
       under_the_hood: "Observar cortocircuito en Node/V8 y type narrowing en tiempo de compilación con tsc --noEmit"
       synthesis: "Explicar De Morgan, contrapositivo y .every/.some en Feynman + contraejemplo y revisión adversarial"
     exit_criteria:
       - "Tablas de De Morgan, implicación y reto de cuantificadores resueltos sin ayuda en lab-ui/ o papel"
       - "Suite TS estricto de logic.test.ts en verde con ai_assistance: none"
       - "Defensa Feynman registrada en evidence_log.yaml"
-    resources: ["RES-003"]
+    resources: ["RES-003", "RES-005"]
 
   - id: "P1-E1-M02"
     title: "Inducción, invariantes y FSM (uniones discriminadas/never)"
@@ -203,12 +243,33 @@ modules:
     tags: ["algebra-lineal", "ai-by-hand", "data-science", "typescript"]
     pedagogical_framing:
       historical_motivation: "Resolver sistemas lineales y describir transformaciones geométricas sin recalcular cada coordenada por separado"
-      visual_intuition: "Cada fila de W define una dirección; multiplicar Wx evalúa cuánto se alinea x con cada dirección y + b desplaza el origen"
+      visual_intuition: "Cuando wᵢ ≠ 0 y x ≠ 0, cada fila wᵢ de W mide alineación wᵢᵀx = ||wᵢ|| ||x|| cos(θ) (si alguno es 0, el producto es 0); sumar + b desplaza el resultado (envía 0 a b)"
       counterexample_prompt: "¿Qué ocurre con la matriz resultante si W es 2x3 y x tiene dimensión 2? ¿Y por qué AB no siempre es igual a BA?"
     paths:
       module_dir: "curriculum/modules/P2-E2-M01_vectores_matrices"
       practice_ts: "practice/typescript/P2-E2-M01"
       practice_python_ds: "practice/python_ds/P2-E2-M01"
+    lesson_brief:
+      overview: "Domina la multiplicación matriz-vector y la capa afín mínima y = Wx + b con rejillas pequeñas a mano antes de usar librerías numéricas o frameworks de ML."
+      learning_outcomes:
+        - "Calcular a mano el producto punto, Wx y AB para matrices 2x2 y 3x3 sin calculadora"
+        - "Interpretar Wx tanto por filas (wᵢᵀx = ||wᵢ|| ||x|| cos(θ) cuando wᵢ ≠ 0 y x ≠ 0) como por combinación lineal de columnas"
+        - "Predecir el impacto de perturbar un peso en W o un sesgo en b sobre el vector de salida"
+        - "Implementar dot, matvec, matmul y linearLayer con validación de dimensiones en TS y Python puro"
+      real_world_applications:
+        - "Capas densas (fully connected) y proyecciones de embeddings en IA y redes neuronales"
+        - "Transformaciones 2D/3D (rotación, escala, cámara) en gráficos, videojuegos y animaciones móviles"
+        - "Sistemas de recomendación, búsqueda vectorial y similitud entre documentos"
+        - "Regresión lineal multivariada, señales y modelado numérico en Data Science"
+      careers:
+        - "Data Science / Machine Learning Engineer"
+        - "AI Engineering (LLMs y búsqueda semántica)"
+        - "Gráficos por Computadora / Game Dev"
+        - "Robótica, Visión por Computadora y Control"
+        - "Finanzas Cuantitativas"
+      contrast_resources: ["RES-006", "RES-007", "RES-001"]
+      production_trap: "Tratar las matrices como cajas negras de NumPy/PyTorch, mezclar dimensiones (2x3 por 2x1), suponer que AB siempre iguala a BA o ignorar el caso wᵢ = 0 / x = 0 al hablar de cos(θ)."
+      mastery_signal: "Calculas y = Wx + b y el efecto de una perturbación en papel sin errores, y pasas las suites TS y Python con paridad numérica 1e-6."
     stages:
       by_hand: "Multiplicar vectores y matrices 2x2 y 3x3 y calcular Wx + b en papel/tabla paso a paso"
       from_scratch: "Implementar dot, matvec, matmul y linearLayer en TypeScript estricto (tsc --noEmit con strict: true, sin any) y node --test; verificar paridad con unittest/pytest en Python puro (sin numpy)"
@@ -218,7 +279,7 @@ modules:
       - "3 ejercicios matriciales 2x2/3x3 y Wx + b resueltos sin errores a mano"
       - "Suite TS estricto de dot, matvec, matmul y linearLayer en verde con ai_assistance: none (+ comprobación numérica en Python DS)"
       - "Explicación Feynman + contraejemplo registrados y vinculados en evidence_log.yaml"
-    resources: ["RES-001", "RES-003"]
+    resources: ["RES-001", "RES-003", "RES-006", "RES-007"]
 
   - id: "P2-E2-M02"
     title: "Derivadas parciales, regla de la cadena y gradiente"

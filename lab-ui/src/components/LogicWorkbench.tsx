@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { RotateCcw, Check } from "lucide-react";
+import { LessonBrief } from "./LessonBrief";
 import {
   LOGIC_NOTATIONS,
   LOGIC_REFERENCES,
@@ -37,10 +38,10 @@ const TAB_ITEMS: readonly { readonly id: LogicTab; readonly label: string }[] = 
 ];
 
 const TWO_VAR_ROWS: readonly { a: boolean; b: boolean; idx: string }[] = [
-  { idx: "00", a: true, b: true },
-  { idx: "01", a: true, b: false },
-  { idx: "10", a: false, b: true },
-  { idx: "11", a: false, b: false },
+  { idx: "11", a: true, b: true },
+  { idx: "10", a: true, b: false },
+  { idx: "01", a: false, b: true },
+  { idx: "00", a: false, b: false },
 ];
 
 const INITIAL_USERS = [
@@ -193,6 +194,8 @@ export function LogicWorkbench({
           regla en cada sintaxis.
         </p>
       </header>
+
+      <LessonBrief moduleId="P1-E1-M01" />
 
       <section
         className="notation-bar"
@@ -601,7 +604,7 @@ export function LogicWorkbench({
                 className={`feedback-note spaced-top-4 ${impScore === 12 ? "positive" : "negative"}`}
               >
                 {impScore === 12
-                  ? `Exacto (12/12). El contrapositivo (${notation.contrapositive}) coincide con ${notation.implication} en las 4 filas; el recíproco difiere en las filas 01 (llueve y suelo seco) y 10 (suelo mojado sin lluvia).`
+                  ? `Exacto (12/12). El contrapositivo (${notation.contrapositive}) coincide con ${notation.implication} en las 4 filas; el recíproco difiere en las filas 10 (llueve y suelo seco) y 01 (suelo mojado sin lluvia).`
                   : `Acertaste ${impScore}/12. Recuerda: una implicación X → Y solo es ${notation.boolFalse} cuando X es ${notation.boolTrue} y Y es ${notation.boolFalse}.`}
               </div>
             )}
@@ -622,10 +625,9 @@ export function LogicWorkbench({
               Apaga la sesión de un usuario para comprobar cómo basta un solo contraejemplo para
               romper un «para todo». Dominio: conteo entero no negativo{" "}
               <code>ℕ = {"{0, 1, 2, ...}"}</code> (fuera de ℕ, la negación exacta de{" "}
-              <code>s ≥ 1</code> es <code>¬(s ≥ 1)</code>, no <code>s = 0</code>). Sobre una
-              lista vacía <code>U = ∅</code>, el cuantificador universal es{" "}
-              <code>{notation.boolTrue}</code> por <strong>verdad vacua</strong> y el existencial
-              es <code>{notation.boolFalse}</code>.
+              <code>s ≥ 1</code> es <code>¬(s ≥ 1)</code>, no <code>s = 0</code>). Antes de
+              abrir la suite de código, predice qué deberían devolver ambos cuantificadores sobre
+              una lista vacía <code>U = ∅</code>.
             </p>
 
             <div className="user-grid spaced-top-4">

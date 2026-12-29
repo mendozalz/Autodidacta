@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import pathlib
 import re
+from urllib.parse import urlparse
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -37,6 +38,24 @@ VALID_ERROR_CATS = {"intuition", "notation", "logic_or_types", "implementation_b
 VALID_PACE_MODES = {"minimum", "standard", "deep"}
 VALID_BY_HAND_FORMATS = {"paper", "spreadsheet", "combined"}
 VALID_TUTOR_CHANNELS = {"antigravity_subscription", "gemini_web_gem", "api_or_local"}
+
+
+VALID_LESSON_BRIEF_KEYS = {
+    "overview",
+    "learning_outcomes",
+    "real_world_applications",
+    "careers",
+    "contrast_resources",
+    "production_trap",
+    "mastery_signal",
+}
+
+
+def is_valid_https_url(val: object) -> bool:
+    if not isinstance(val, str) or not val.strip():
+        return False
+    parsed = urlparse(val)
+    return parsed.scheme == "https" and bool(parsed.netloc)
 
 
 def load_yaml(path: pathlib.Path) -> dict:
@@ -113,6 +132,8 @@ def main() -> int:
             errors.append(f"{rid}: type inválido '{r.get('type')}'")
         if r.get("cost") not in VALID_RES_COSTS:
             errors.append(f"{rid}: cost inválido '{r.get('cost')}'")
+        if not is_valid_https_url(r.get("url")):
+            errors.append(f"{rid}: url debe usar https:// válido (recibido {r.get('url')!r})")
         pillars = r.get("pillars", [])
         if not isinstance(pillars, list) or not pillars or not set(pillars).issubset(VALID_PILLARS):
             errors.append(f"{rid}: pillars inválidos '{pillars}'")
@@ -146,9 +167,50 @@ def main() -> int:
             errors.append(f"{mid}: pillar inválido '{m.get('pillar')}'")
         if m.get("curriculum_stage") not in VALID_STAGES:
             errors.append(f"{mid}: curriculum_stage inválido '{m.get('curriculum_stage')}'")
-        for rid in m.get("resources", []):
-            if rid not in res_map:
-                errors.append(f"{mid}: recurso inexistente '{rid}'")
+        raw_resources = m.get("resources")
+        if raw_resources is None:
+            raw_resources = []
+        if not isinstance(raw_resources, list):
+            errors.append(f"{mid}: resources debe ser una lista")
+            mod_resources: set[str] = set()
+        else:
+            mod_resources = set()
+            for rid in raw_resources:
+                if not isinstance(rid, str) or rid not in res_map:
+                    errors.append(f"{mid}: recurso inexistente '{rid}'")
+                else:
+                    mod_resources.add(rid)
+        if "lesson_brief" in m:
+            lb = m.get("lesson_brief")
+            if not isinstance(lb, dict):
+                errors.append(f"{mid}: lesson_brief debe ser un mapeo YAML")
+            else:
+                extra_keys = sorted(set(lb.keys()) - VALID_LESSON_BRIEF_KEYS)
+                if extra_keys:
+                    errors.append(f"{mid}: lesson_brief contiene claves desconocidas {extra_keys}")
+                for sk in ("overview", "production_trap", "mastery_signal"):
+                    val = lb.get(sk)
+                    if not isinstance(val, str) or not val.strip():
+                        errors.append(f"{mid}: lesson_brief.{sk} debe ser un string no vacío")
+                for lk in ("learning_outcomes", "real_world_applications", "careers", "contrast_resources"):
+                    val = lb.get(lk)
+                    if not isinstance(val, list) or not val or not all(isinstance(x, str) and x.strip() for x in val):
+                        errors.append(f"{mid}: lesson_brief.{lk} debe ser una lista no vacía de strings no vacíos")
+                    elif len(set(val)) != len(val):
+                        errors.append(f"{mid}: lesson_brief.{lk} contiene entradas duplicadas")
+                cr = lb.get("contrast_resources")
+                if isinstance(cr, list):
+                    for rid in cr:
+                        if not isinstance(rid, str) or not rid.strip():
+                            continue
+                        if rid not in res_map:
+                            errors.append(f"{mid}: lesson_brief.contrast_resources referencia recurso inexistente '{rid}'")
+                        else:
+                            if rid not in mod_resources:
+                                errors.append(f"{mid}: lesson_brief.contrast_resources incluye '{rid}' pero '{mid}.resources' no lo contiene")
+                            r_status = res_map[rid].get("status")
+                            if r_status in {"archived", "inbox"}:
+                                errors.append(f"{mid}: lesson_brief.contrast_resources no puede usar recurso con status '{r_status}': '{rid}'")
         if m.get("content_ready") is True:
             stages = m.get("stages") or {}
             if set(stages.keys()) != VALID_STAGE_KEYS:
@@ -165,14 +227,16 @@ def main() -> int:
     opt_edges = 0
     adj: dict[str, list[str]] = {mid: [] for mid in mod_map}
     for mid, m in mod_map.items():
-        for pre in m.get("prerequisites", []):
-            if pre not in mod_map:
+        raw_pre = m.get("prerequisites")
+        for pre in raw_pre if isinstance(raw_pre, list) else []:
+            if not isinstance(pre, str) or pre not in mod_map:
                 errors.append(f"{mid}: prerequisite inexistente '{pre}'")
             else:
                 adj[pre].append(mid)
                 solid_edges += 1
-        for pre in m.get("optional_prerequisites", []):
-            if pre not in mod_map:
+        raw_opt = m.get("optional_prerequisites")
+        for pre in raw_opt if isinstance(raw_opt, list) else []:
+            if not isinstance(pre, str) or pre not in mod_map:
                 errors.append(f"{mid}: optional_prerequisite inexistente '{pre}'")
             else:
                 adj[pre].append(mid)
@@ -195,15 +259,19 @@ def main() -> int:
 
     # Bidireccionalidad RES-*.mapped_modules <-> curriculum.yaml.resources
     for rid, r in res_map.items():
-        for mm in r.get("mapped_modules", []):
-            if mm not in mod_map:
+        raw_mm = r.get("mapped_modules")
+        for mm in raw_mm if isinstance(raw_mm, list) else []:
+            if not isinstance(mm, str) or mm not in mod_map:
                 errors.append(f"{rid}: mapped_modules referencia módulo inexistente '{mm}'")
-            elif rid not in mod_map[mm].get("resources", []):
+            elif not isinstance(mod_map[mm].get("resources"), list) or rid not in mod_map[mm]["resources"]:
                 errors.append(f"{rid}: mapeado a '{mm}' pero '{mm}.resources' no incluye '{rid}'")
     for mid, m in mod_map.items():
-        for rid in m.get("resources", []):
-            if rid in res_map and mid not in res_map[rid].get("mapped_modules", []):
-                errors.append(f"{mid}: referencia '{rid}' pero '{rid}.mapped_modules' no incluye '{mid}'")
+        raw_res = m.get("resources")
+        for rid in raw_res if isinstance(raw_res, list) else []:
+            if isinstance(rid, str) and rid in res_map:
+                raw_mm = res_map[rid].get("mapped_modules")
+                if not isinstance(raw_mm, list) or mid not in raw_mm:
+                    errors.append(f"{mid}: referencia '{rid}' pero '{rid}.mapped_modules' no incluye '{mid}'")
 
     # 6. Evidence log
     ev_doc = load_yaml(ROOT / "progress/evidence_log.yaml")

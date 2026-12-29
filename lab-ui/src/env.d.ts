@@ -9,6 +9,8 @@ declare module "virtual:autodidacta-data" {
     name: string;
   }
 
+  export type LessonBriefData = import("./data/lessonBrief.ts").LessonBriefFields;
+
   export interface ModuleDef {
     id: string;
     title: string;
@@ -20,6 +22,7 @@ declare module "virtual:autodidacta-data" {
     content_ready: boolean;
     tags: string[];
     resources: string[];
+    lesson_brief?: LessonBriefData;
   }
 
   export interface ModuleProgress {
@@ -68,6 +71,7 @@ declare module "virtual:autodidacta-data" {
     pillars: string[];
     mapped_modules: string[];
     cost: string;
+    time_estimate_min?: number;
   }
 
   export interface RepoData {

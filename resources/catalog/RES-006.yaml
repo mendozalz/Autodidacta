@@ -1,0 +1,22 @@
+schema_version: "1.0"
+id: "RES-006"
+title: "Dot products and duality | Chapter 9, Essence of linear algebra"
+type: video
+url: "https://www.youtube.com/watch?v=LyGKycYT2v0"
+author: "Grant Sanderson (3Blue1Brown)"
+status: integrated
+added_at: "2026-12-29"
+triaged_at: "2026-12-29"
+completed_at: null
+archived_reason: null
+pillars: [P2]
+curriculum_stage: E2
+mapped_modules: ["P2-E2-M01"]
+evidence_ids: []
+time_estimate_min: 15
+cost: "free"
+license_or_notes: "Video oficial verificado vía YouTube oEmbed (canal 3Blue1Brown)."
+by_hand_adaptation:
+  core_concept: "Dualidad entre el producto punto algebraico y la proyección geométrica escalada por la longitud del vector"
+  manual_task: "Dibujar dos vectores 2D en papel, calcular su producto punto a mano y comprobar el signo según el ángulo"
+  verification_step: "Implementar dot() en TypeScript estricto y Python puro y comparar contra el resultado en papel"

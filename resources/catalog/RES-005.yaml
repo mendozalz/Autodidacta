@@ -1,0 +1,22 @@
+schema_version: "1.0"
+id: "RES-005"
+title: "Lec 1 | MIT 6.042J Mathematics for Computer Science, Fall 2010"
+type: video
+url: "https://www.youtube.com/watch?v=L3LMbpZIKhQ"
+author: "Prof. Tom Leighton (MIT OpenCourseWare)"
+status: integrated
+added_at: "2026-12-29"
+triaged_at: "2026-12-29"
+completed_at: null
+archived_reason: null
+pillars: [P1, P3]
+curriculum_stage: E1
+mapped_modules: ["P1-E1-M01"]
+evidence_ids: []
+time_estimate_min: 44
+cost: "free"
+license_or_notes: "Video oficial verificado vía YouTube oEmbed (MIT OpenCourseWare, licencia CC BY-NC-SA)."
+by_hand_adaptation:
+  core_concept: "Qué es una proposición matemática, una prueba válida y cómo un solo contraejemplo refuta una afirmación universal"
+  manual_task: "Pausar el video antes de cada tabla de verdad o prueba y construir tu propia hipótesis en papel"
+  verification_step: "Completar las tablas en lab-ui/ y pasar la suite de P1-E1-M01 en TypeScript estricto sin IA (y opcionalmente su paridad en Python 3.12)"

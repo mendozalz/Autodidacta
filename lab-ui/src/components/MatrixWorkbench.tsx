@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Check, RotateCcw } from "lucide-react";
 import { MATRIX_REFERENCES } from "../data/logicNotations.ts";
+import { LessonBrief } from "./LessonBrief";
 
 type Mode = "predict" | "reactive";
 
@@ -127,6 +128,8 @@ export function MatrixWorkbench() {
           reactivo.
         </p>
       </header>
+
+      <LessonBrief moduleId="P2-E2-M01" />
 
       <div className="tablist" role="tablist" aria-label="Modo de la rejilla matricial">
         {MODE_TABS.map((item, idx) => {

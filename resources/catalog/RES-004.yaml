@@ -1,0 +1,22 @@
+schema_version: "1.0"
+id: "RES-004"
+title: "The critical importance of retrieval for learning"
+type: paper
+url: "https://pubmed.ncbi.nlm.nih.gov/18276894/"
+author: "Jeffrey D. Karpicke & Henry L. Roediger III (Science, 2008)"
+status: integrated
+added_at: "2026-12-29"
+triaged_at: "2026-12-29"
+completed_at: null
+archived_reason: null
+pillars: [P0]
+curriculum_stage: E0
+mapped_modules: ["P0-E0-M01"]
+evidence_ids: []
+time_estimate_min: 20
+cost: "free"
+license_or_notes: "Registro bibliográfico y resumen verificados vía NCBI PubMed (PMID 18276894, Science 2008 Feb 15)."
+by_hand_adaptation:
+  core_concept: "La recuperación activa (testing effect) consolida la memoria a largo plazo mucho más que la relectura pasiva"
+  manual_task: "Cerrar tus apuntes al final de cada sesión y escribir 3 ideas clave + 1 ejemplo desde cero antes de revisar"
+  verification_step: "Contrastarlo contra tus notas y registrar el fallo o acierto real en progress/evidence_log.yaml"

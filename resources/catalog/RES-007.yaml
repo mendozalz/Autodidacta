@@ -1,0 +1,22 @@
+schema_version: "1.0"
+id: "RES-007"
+title: "3. Multiplication and Inverse Matrices (MIT 18.06)"
+type: video
+url: "https://www.youtube.com/watch?v=FX4C-JpTFgY"
+author: "Prof. Gilbert Strang (MIT OpenCourseWare)"
+status: integrated
+added_at: "2026-12-29"
+triaged_at: "2026-12-29"
+completed_at: null
+archived_reason: null
+pillars: [P2, P4]
+curriculum_stage: E2
+mapped_modules: ["P2-E2-M01"]
+evidence_ids: []
+time_estimate_min: 47
+cost: "free"
+license_or_notes: "Video oficial verificado vía YouTube oEmbed (MIT OpenCourseWare 18.06, licencia CC BY-NC-SA)."
+by_hand_adaptation:
+  core_concept: "Las formas equivalentes de ver AB (fila por columna, combinación de columnas y suma de productos externos)"
+  manual_task: "Multiplicar dos matrices 2x2 no conmutativas (AB vs BA) usando primero filas por columnas y luego combinación de columnas"
+  verification_step: "Validar matmul() y linearLayer()/linear_layer() con tolerancia 1e-6 en TS y Python DS"
